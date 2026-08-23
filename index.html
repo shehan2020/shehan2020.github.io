@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Md Sazzad Hossain Shehan — Data Analyst</title>
+<meta name="description" content="Data analyst and applied ML researcher. MS Information Systems, Central Michigan University. Analytics engineering, data quality, and five co-authored classification papers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#FAFAF7; --panel:#FFFFFF; --inset:#F1F2ED;
+  --ink:#191B18; --body:#3D4340; --soft:#71776F;
+  --line:#E3E5DE; --line-faint:#EDEEE9;
+  --brand:#2F6F4E; --brand-tint:#E6F1EA;
+  --clay:#A65A32; --clay-tint:#F6EAE2;
+  --shade:0 1px 2px rgba(25,27,24,.04), 0 10px 28px rgba(25,27,24,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1210; --panel:#171B18; --inset:#1D221E;
+    --ink:#ECEFEA; --body:#C2C8C2; --soft:#8A918A;
+    --line:#272D28; --line-faint:#20251F;
+    --brand:#6FBF90; --brand-tint:#132318;
+    --clay:#D69068; --clay-tint:#25190F;
+    --shade:0 1px 2px rgba(0,0,0,.35), 0 10px 28px rgba(0,0,0,.28);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1210; --panel:#171B18; --inset:#1D221E;
+  --ink:#ECEFEA; --body:#C2C8C2; --soft:#8A918A;
+  --line:#272D28; --line-faint:#20251F;
+  --brand:#6FBF90; --brand-tint:#132318;
+  --clay:#D69068; --clay-tint:#25190F;
+  --shade:0 1px 2px rgba(0,0,0,.35), 0 10px 28px rgba(0,0,0,.28);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--body);
+  font-family:"Public Sans",-apple-system,system-ui,sans-serif;
+  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:58rem;margin:0 auto;padding:0 clamp(1.1rem,4vw,2.2rem)}
+
+header{padding:clamp(3rem,9vw,5.5rem) 0 clamp(2rem,5vw,3rem)}
+.kicker{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.7rem;
+  letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:1rem;
+}
+h1{
+  font-family:"Fraunces",Georgia,serif;font-weight:500;
+  font-size:clamp(2.3rem,6.5vw,3.7rem);line-height:1.05;letter-spacing:-.02em;
+  color:var(--ink);margin:0 0 .5rem;text-wrap:balance;
+}
+.role{font-size:clamp(1rem,2.3vw,1.22rem);color:var(--brand);font-weight:500;margin:0 0 1.5rem}
+.lede{font-size:clamp(1rem,2vw,1.1rem);max-width:44rem;margin:0 0 1rem}
+.lede strong{color:var(--ink);font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem}
+.links a{
+  display:inline-flex;align-items:center;padding:.5rem .95rem;
+  border:1px solid var(--line);border-radius:100px;background:var(--panel);
+  color:var(--body);text-decoration:none;font-size:.87rem;font-weight:500;
+  transition:border-color .18s ease,color .18s ease,transform .18s ease;
+}
+.links a:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-1px)}
+.links a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* thesis panel */
+.thesis{
+  border-left:3px solid var(--clay);background:var(--clay-tint);
+  padding:1.4rem 1.6rem;border-radius:0 5px 5px 0;margin:2.5rem 0 0;
+}
+.thesis h2{
+  font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:1.25rem;
+  color:var(--ink);margin:0 0 .6rem;
+}
+.thesis p{margin:.6rem 0}
+.thesis p:last-child{margin-bottom:0}
+.thesis strong{color:var(--ink)}
+
+section{padding:clamp(2.5rem,6vw,3.8rem) 0;border-top:1px solid var(--line)}
+h2.sec{
+  font-family:"Fraunces",Georgia,serif;font-weight:500;
+  font-size:clamp(1.45rem,3.4vw,1.95rem);color:var(--ink);
+  letter-spacing:-.015em;margin:0 0 .35rem;
+}
+.sub{color:var(--soft);font-size:.94rem;margin:0 0 2rem}
+
+.grid{display:grid;gap:1.05rem}
+@media (min-width:46rem){ .grid.two{grid-template-columns:1fr 1fr} }
+
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:6px;
+  padding:1.35rem 1.45rem;box-shadow:var(--shade);
+  transition:border-color .2s ease,transform .2s ease;
+  display:flex;flex-direction:column;
+}
+.card:hover{border-color:var(--brand);transform:translateY(-2px)}
+.card h3{margin:0 0 .1rem;font-size:1.12rem;font-weight:600;color:var(--ink)}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{color:var(--brand)}
+.card h3 a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.meta{
+  font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--soft);margin-bottom:.55rem;
+}
+.card p{margin:0 0 .85rem;font-size:.92rem}
+.card p.point{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:.32rem;margin-top:auto}
+.chip{
+  font-family:"IBM Plex Mono",monospace;font-size:.65rem;
+  padding:.2rem .48rem;border:1px solid var(--line);border-radius:3px;
+  color:var(--soft);background:var(--inset);
+}
+.badge{
+  display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.6rem;
+  letter-spacing:.08em;text-transform:uppercase;padding:.18rem .45rem;
+  border-radius:3px;background:var(--brand-tint);color:var(--brand);
+  margin-left:.4rem;vertical-align:middle;
+}
+
+/* pitfalls list - the distinctive bit */
+.pitfalls{display:grid;gap:.85rem}
+.pitfall{
+  display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start;
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:5px;padding:1rem 1.2rem;
+}
+.pitfall .n{
+  font-family:"Fraunces",Georgia,serif;font-size:1.5rem;font-weight:500;
+  color:var(--clay);line-height:1;padding-top:.1rem;
+}
+.pitfall b{display:block;color:var(--ink);font-size:.97rem;margin-bottom:.15rem}
+.pitfall span{font-size:.9rem;color:var(--body)}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.3rem}
+.skillgroup h4{
+  font-family:"IBM Plex Mono",monospace;font-size:.65rem;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--soft);margin:0 0 .5rem;font-weight:500;
+}
+.skillgroup p{margin:0;font-size:.9rem}
+
+.timeline{display:grid;gap:0}
+.entry{
+  display:grid;grid-template-columns:8rem 1fr;gap:1.3rem;
+  padding:1.1rem 0;border-bottom:1px solid var(--line-faint);
+}
+.entry:last-child{border-bottom:none}
+.when{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--soft);padding-top:.2rem}
+.what b{display:block;color:var(--ink);font-size:1rem}
+.what .org{font-size:.86rem;color:var(--brand);margin:.05rem 0 .4rem}
+.what p{margin:0;font-size:.89rem}
+.what ul{margin:.3rem 0 0;padding-left:1.05rem;font-size:.89rem}
+.what li{margin:.18rem 0}
+
+footer{padding:2.6rem 0 3.6rem;border-top:1px solid var(--line);text-align:center;color:var(--soft);font-size:.86rem}
+footer a{color:var(--brand);text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+@media (max-width:36rem){
+  .entry{grid-template-columns:1fr;gap:.25rem}
+  .when{padding-top:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">Michigan, United States</div>
+    <h1>Md Sazzad Hossain Shehan</h1>
+    <p class="role">Data Analyst · Information Systems · Applied Machine Learning</p>
+    <p class="lede">
+      I work where <strong>data analysis</strong> meets <strong>applied machine
+      learning</strong> — building reporting that survives being questioned, and
+      co-authoring research on classification.
+    </p>
+    <p class="lede">
+      The thread running through both is not modelling. It is
+      <strong>knowing which number to report</strong>.
+    </p>
+
+    <div class="links">
+      <a href="https://github.com/shehan2020">GitHub</a>
+      <a href="https://www.linkedin.com/in/md-sazzad-hossain-shehan">LinkedIn</a>
+      <a href="https://doi.org/10.1109/ICECIT54077.2021.9641243">IEEE publication</a>
+      <a href="mailto:sazzad.shehan93@gmail.com">sazzad.shehan93@gmail.com</a>
+    </div>
+
+    <div class="thesis">
+      <h2>What most of this work is actually about</h2>
+      <p>Several of these projects are built around a <strong>metric being wrong</strong>
+        rather than a model being better. Each of the cases below produces a number
+        that looks like an answer, passes review, and sends people in the wrong
+        direction.</p>
+      <p>Catching them is most of what an analyst is for.</p>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">Four numbers that lie</h2>
+    <p class="sub">Each of these is handled explicitly in one of the repositories below</p>
+
+    <div class="pitfalls">
+      <div class="pitfall">
+        <div class="n">01</div>
+        <div>
+          <b>Accuracy on an imbalanced dataset</b>
+          <span>Across seven dermoscopy classes the imbalance runs past 58:1. A model
+            that predicts "nevus" every time scores about 0.67 — and has never once
+            identified a melanoma.</span>
+        </div>
+      </div>
+      <div class="pitfall">
+        <div class="n">02</div>
+        <div>
+          <b>Rule confidence without lift</b>
+          <span>If 80% of baskets contain a carrier bag, then <em>beer → carrier bag</em>
+            has 80% confidence and means nothing. The bag was going in regardless.
+            Lift divides that out; below 1.0 the items are substitutes.</span>
+        </div>
+      </div>
+      <div class="pitfall">
+        <div class="n">03</div>
+        <div>
+          <b>An AUC with no threshold attached</b>
+          <span>0.84 AUC tells an operator nothing actionable. The threshold is an
+            economic decision — what an offer costs against what a customer is worth
+            — and it is almost never 0.5.</span>
+        </div>
+      </div>
+      <div class="pitfall">
+        <div class="n">04</div>
+        <div>
+          <b>Percent complete on a late project</b>
+          <span>"70% done, 80% spent" cannot tell you whether the project is slow or
+            expensive. Those need opposite responses — one calls for capacity, the
+            other for cost control.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">Analytics and data engineering</h2>
+    <p class="sub">The day-job discipline, written up properly</p>
+
+    <div class="grid two">
+
+      <article class="card">
+        <div class="meta">ETL · Reporting</div>
+        <h3><a href="https://github.com/shehan2020/retail-analytics-pipeline">Retail Analytics Pipeline</a></h3>
+        <p class="point">Replaces a monthly Excel pack rebuilt by hand every cycle.</p>
+        <p>Linear and deliberately boring: extract → validate → transform → aggregate
+          → publish. Validation sits before transform and <em>raises</em> — a pipeline
+          producing a confident wrong report is worse than one that stops. Every run
+          leaves a manifest with row counts and an input fingerprint.</p>
+        <div class="chips"><span class="chip">pandas</span><span class="chip">provenance</span><span class="chip">KPI definitions</span></div>
+      </article>
+
+      <article class="card">
+        <div class="meta">SQL</div>
+        <h3><a href="https://github.com/shehan2020/sql-analytics-toolkit">SQL Analytics Toolkit</a></h3>
+        <p class="point">Cohort retention, RFM, funnel, Pareto and gap detection.</p>
+        <p>Portable across SQLite and PostgreSQL, each with a runnable example.
+          Documents the two traps that produce plausible wrong answers: retention
+          measured against the previous period instead of the original cohort, and
+          RFM recency scored in the wrong direction — which labels your best
+          customers as lapsed.</p>
+        <div class="chips"><span class="chip">window functions</span><span class="chip">cohorts</span><span class="chip">RFM</span></div>
+      </article>
+
+      <article class="card">
+        <div class="meta">Data quality</div>
+        <h3><a href="https://github.com/shehan2020/dataqa">DataQA</a></h3>
+        <p class="point">Declarative checks that fail before bad data reaches a report.</p>
+        <p>Written after a report was quietly wrong for six weeks: an upstream export
+          started sending <strong>empty strings where it had sent nulls</strong>.
+          Nothing errored. No null check finds that. Suites are YAML, severity is
+          explicit, and failures carry example rows.</p>
+        <div class="chips"><span class="chip">validation</span><span class="chip">profiling</span><span class="chip">YAML suites</span></div>
+      </article>
+
+      <article class="card">
+        <div class="meta">Business analytics</div>
+        <h3><a href="https://github.com/shehan2020/customer-churn-analytics">Customer Churn Analytics</a></h3>
+        <p class="point">Carries through to the decision, not just the AUC.</p>
+        <p>Calibration compared on Brier score against the uncalibrated model, because
+          isotonic overfits on a small validation set. Then the threshold is solved
+          economically — and the baseline it is measured against is
+          <em>doing nothing</em>, which is the honest comparison.</p>
+        <div class="chips"><span class="chip">calibration</span><span class="chip">expected value</span><span class="chip">scikit-learn</span></div>
+      </article>
+
+      <article class="card">
+        <div class="meta">Retail analytics</div>
+        <h3><a href="https://github.com/shehan2020/market-basket-analysis">Market Basket Analysis</a></h3>
+        <p class="point">Apriori and FP-Growth written out, then cross-checked.</p>
+        <p>Two independent implementations that must produce identical itemsets — and
+          the test suite asserts it. The commercially useful part is not the algorithm
+          but knowing to rank by lift, with leverage and conviction alongside because
+          lift is symmetric and unstable on rare items.</p>
+        <div class="chips"><span class="chip">association rules</span><span class="chip">Apriori</span><span class="chip">FP-Growth</span></div>
+      </article>
+
+      <article class="card">
+        <div class="meta">Java · Project management</div>
+        <h3><a href="https://github.com/shehan2020/project-risk-register">Project Risk Register</a></h3>
+        <p class="point">Because 1–5 risk scores cannot answer the only question that matters.</p>
+        <p>Multiplying "probability 4" by "impact 3" gives a 12 with no unit — it
+          cannot be summed or compared to budget. Storing real quantities makes
+          exposure into money. Contingency then comes from simulation, since the sum
+          of expected values is exceeded half the time.</p>
+        <div class="chips"><span class="chip">Java 17</span><span class="chip">earned value</span><span class="chip">Monte Carlo</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">Research</h2>
+    <p class="sub">Five co-authored papers on classification — implementations, harnesses and tests</p>
+
+    <div class="grid two">
+
+      <article class="card">
+        <div class="meta">ICECIT 2021 · IEEE</div>
+        <h3>
+          <a href="https://github.com/shehan2020/amazon-reviews-sentiment">Amazon Reviews Sentiment</a>
+          <span class="badge">IEEE</span>
+        </h3>
+        <p class="point">A comparison harness, not a single model.</p>
+        <p>Seven supervised algorithms under identical preprocessing and splits, so
+          differences are attributable to the classifier. Handles negation scope
+          (<code>not good</code> → <code>good_NEG</code>, stopping at the clause) and
+          strips star-rating mentions that would otherwise leak the label.</p>
+        <div class="chips"><span class="chip">NLP</span><span class="chip">TF-IDF</span><span class="chip">scikit-learn</span></div>
+      </article>
+
+      <article class="card">
+        <div class="meta">Discover Analytics · 2026</div>
+        <h3><a href="https://github.com/shehan2020/seattnfusionnet">SeAttnFusionNet</a></h3>
+        <p class="point">Pharyngitis screening from phone throat photographs.</p>
+        <p>Two encoders that fail differently — one keeps fine texture, one uses
+          dilated convolutions for the whole pharyngeal field. Squeeze-excitation
+          gates the fused channels, asking "how good is this channel <em>given</em>
+          what the other stream reports". Grad-CAM implemented directly.</p>
+        <div class="chips"><span class="chip">PyTorch</span><span class="chip">attention fusion</span><span class="chip">Grad-CAM</span></div>
+      </article>
+
+      <article class="card">
+        <div class="meta">Eastasouth J. IS &amp; CS · 2024</div>
+        <h3><a href="https://github.com/shehan2020/hybrid-ai-brain-tumor">Hybrid AI Brain Tumor</a></h3>
+        <p class="point">Deep encoder, classical decision stage.</p>
+        <p>A softmax on a few thousand MRI slices overfits. Fitting an SVM or random
+          forest on frozen features changes the failure mode, refits in seconds on
+          local data without a GPU, and lets four decision stages be compared from one
+          feature extraction.</p>
+        <div class="chips"><span class="chip">MRI</span><span class="chip">hybrid model</span><span class="chip">SVM / RF / GB</span></div>
+      </article>
+
+      <article class="card">
+        <div class="meta">Eastasouth J. IS &amp; CS · 1(02)</div>
+        <h3><a href="https://github.com/shehan2020/skin-lesion-7class">Skin Lesion 7-Class</a></h3>
+        <p class="point">The problem is the class distribution, not the architecture.</p>
+        <p>At 58:1 imbalance, accuracy is unusable. Balanced sampling, focal loss, and
+          class weights by effective number of samples rather than inverse frequency —
+          which on this split hands the rarest class a weight large enough to
+          destabilise training.</p>
+        <div class="chips"><span class="chip">focal loss</span><span class="chip">class imbalance</span><span class="chip">CBAM</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">Tools</h2>
+    <p class="sub"></p>
+    <div class="skills">
+      <div class="skillgroup"><h4>Analysis</h4><p>Python · pandas · NumPy · SQL · R · Excel</p></div>
+      <div class="skillgroup"><h4>Machine learning</h4><p>scikit-learn · PyTorch · SciPy</p></div>
+      <div class="skillgroup"><h4>Visualisation</h4><p>Tableau · matplotlib · seaborn</p></div>
+      <div class="skillgroup"><h4>Databases</h4><p>MySQL · PostgreSQL · SQLite · MS SQL Server</p></div>
+      <div class="skillgroup"><h4>Languages</h4><p>Java · Python · SQL · R · C++</p></div>
+      <div class="skillgroup"><h4>Practice</h4><p>Business analysis · Agile/Scrum · risk management · planning</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">Background</h2>
+    <p class="sub"></p>
+
+    <div class="timeline">
+      <div class="entry">
+        <div class="when">2025</div>
+        <div class="what">
+          <b>MS, Information Systems</b>
+          <div class="org">Central Michigan University, Michigan</div>
+          <p>Business Data Analytics and Project Management concentrations. GPA 3.52.</p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="when">2022 – 2023</div>
+        <div class="what">
+          <b>Junior Data Analyst</b>
+          <div class="org">Warden Tech Ltd, Dhaka</div>
+          <ul>
+            <li>Tableau dashboards replacing manual reporting, cutting reporting time by 30%</li>
+            <li>Collected, cleaned and reconciled datasets from internal databases, surveys and external sources using SQL, Python and Excel</li>
+            <li>Documented and standardised data sources and analytical methods across 5+ teams, shortening analyst onboarding</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="when">2021 – 2022</div>
+        <div class="what">
+          <b>Internship Trainee</b>
+          <div class="org">Data Path Ltd, Dhaka</div>
+          <p>Data cleaning and validation, exploratory analysis for business
+            intelligence reporting, and workflow documentation.</p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="when">2021</div>
+        <div class="what">
+          <b>BSc, Computer Science &amp; Engineering</b>
+          <div class="org">BRAC University, Dhaka</div>
+          <p>GPA 3.44. Thesis work published at ICECIT 2021 (IEEE).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Open to data analyst and analytics engineering roles.<br>
+      <a href="mailto:sazzad.shehan93@gmail.com">sazzad.shehan93@gmail.com</a> ·
+      <a href="https://github.com/shehan2020">github.com/shehan2020</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
