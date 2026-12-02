@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Md Sazzad Hossain Shehan — Data Analyst</title>
-<meta name="description" content="Data analyst and applied ML researcher. MS Information Systems, Central Michigan University. Analytics engineering, data quality, and five co-authored classification papers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%232F6F4E%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2718%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27Georgia%27%3ES%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Data analyst and applied ML researcher. MS Information Systems, Central Michigan University. Analytics engineering, data quality, and five co-authored classification papers, including two 2026 healthcare-AI papers in Discover Analytics.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -164,6 +165,38 @@ footer a:hover{text-decoration:underline}
   .entry{grid-template-columns:1fr;gap:.25rem}
   .when{padding-top:0}
 }
+
+/* healthcare AI walkthrough, publications, certifications */
+.links a.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.links a.primary:hover{color:#fff;filter:brightness(1.1)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .links a.primary{color:#0F1210} }
+:root[data-theme="dark"] .links a.primary{color:#0F1210}
+.links.nav{margin-top:.7rem}
+.casebar{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}
+.casebar button{font:inherit;font-size:.86rem;font-weight:500;cursor:pointer;
+  padding:.5rem .95rem;border:1px solid var(--line);border-radius:100px;background:var(--panel);color:var(--body)}
+.casebar button:hover{border-color:var(--brand);color:var(--brand)}
+.casebar button[aria-pressed="true"]{background:var(--brand-tint);border-color:var(--brand);color:var(--brand)}
+.casebar button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.walk{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f5f5ef;box-shadow:var(--shade)}
+.walk iframe{display:block;width:100%;height:900px;border:0;background:#f5f5ef}
+.walk .idle{display:grid;place-items:center;height:600px;color:#50615d;font-size:.92rem}
+.walknote{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1.2rem;
+  margin:.8rem 0 0;font-size:.82rem;color:var(--soft)}
+.walknote a{color:var(--brand)}
+@media (max-width:660px){ .walk iframe,.walk .idle{height:1240px} }
+.pub{display:grid;gap:1.05rem}
+.pub .card h3{font-size:1.05rem;line-height:1.4}
+.pub .authors{font-size:.86rem;margin:0 0 .5rem;color:var(--body)}
+.pub .authors strong{color:var(--ink);font-weight:600;background:var(--brand-tint);padding:0 .2rem;border-radius:2px}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.actions a,.actions button{font:inherit;font-size:.82rem;font-weight:500;text-decoration:none;cursor:pointer;
+  padding:.38rem .8rem;border:1px solid var(--line);border-radius:100px;background:var(--panel);color:var(--body)}
+.actions a:hover,.actions button:hover{border-color:var(--brand);color:var(--brand)}
+.actions button{background:var(--brand-tint);border-color:var(--brand);color:var(--brand)}
+.actions a:focus-visible,.actions button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.certs{display:grid;gap:1.05rem}
+@media (min-width:46rem){ .certs{grid-template-columns:1fr 1fr} }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;scroll-behavior:auto!important}
 }
@@ -193,6 +226,13 @@ footer a:hover{text-decoration:underline}
       <a href="mailto:sazzad.shehan93@gmail.com">sazzad.shehan93@gmail.com</a>
     </div>
 
+    <nav class="links nav" aria-label="Sections">
+      <a class="primary" href="#explore">Explore healthcare AI</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
     <div class="thesis">
       <h2>What most of this work is actually about</h2>
       <p>Several of these projects are built around a <strong>metric being wrong</strong>
@@ -203,6 +243,54 @@ footer a:hover{text-decoration:underline}
     </div>
   </div>
 </header>
+
+<section id="explore">
+  <div class="wrap">
+    <h2 class="sec">Explore healthcare AI</h2>
+    <p class="sub">Follow one medical image from acquisition through AI analysis to human review. Interactive research illustration · simulated output.</p>
+    <div class="casebar" role="group" aria-label="Choose an example">
+      <button type="button" data-explore="tb" aria-pressed="true">Chest X-ray · TB classification</button>
+      <button type="button" data-explore="wbc" aria-pressed="false">Blood smear · White blood cell classification</button>
+      <button type="button" data-explore="mri" aria-pressed="false">Brain MRI · Illustrative segmentation</button>
+    </div>
+    <div class="walk" id="walk"><div class="idle" id="walkIdle">Loads when you scroll here.</div></div>
+    <div class="walknote">
+      <span>Synthetic images and scripted outputs. No patient data, no model inference. The MRI case is an educational example and is not one of the two publications.</span>
+      <a id="walkFull" href="./experiences/Healthcare_AI_3D.html?case=tb">Open full page ↗</a>
+    </div>
+    <noscript><p>JavaScript is off. <a href="./experiences/Healthcare_AI_3D.html">Open the walkthrough on its own page</a>.</p></noscript>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="wrap">
+    <h2 class="sec">Publications</h2>
+    <p class="sub">Two 2026 papers in <em>Discover Analytics</em>. Author order as published.</p>
+    <div class="pub">
+      <article class="card">
+        <div class="meta">Discover Analytics · 2026</div>
+        <h3>Leakage aware tuberculosis detection from chest X-ray images using TBFuseFormer with Swin Transformer V2 and pretrained DINOv2 feature fusion.</h3>
+        <p class="authors">Abdur Rahim, <strong>Md. Sazzad Hossain Shehan</strong>, Mazharul Islam, Md. Mizanur Rahman, Md. Sumon Rana, Md. Azharul Islam, Md. Fakrul Alam, Sumayya Jahan, and Dinar Ibn Raihan.</p>
+        <div class="actions">
+          <a href="https://doi.org/10.1007/s44257-026-00092-3">Read paper</a>
+          <button type="button" data-explore="tb">Explore model</button>
+          <a href="https://github.com/shehan2020/TBFuseFormer">Code</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="meta">Discover Analytics · 2026</div>
+        <h3>Attention guided hybrid fusion of MobileNetV3 DenseNet121 and DINOv2 for five class white blood cell classification.</h3>
+        <p class="authors"><strong>Md Sazzad Hossain Shehan</strong>, Mazharul Islam, Abdur Rahim, Mukther Uddin, Md Mizanur Rahman, Md Sumon Rana, Md Azharul Islam, Mohammed Majid Bakhsh, Maria Kabtia, and Dinar Ibn Raihan.</p>
+        <div class="actions">
+          <a href="https://doi.org/10.1007/s44257-026-00086-1">Read paper</a>
+          <button type="button" data-explore="wbc">Explore model</button>
+          <a href="https://github.com/shehan2020/WBC-Attention-Fusion">Code</a>
+        </div>
+      </article>
+    </div>
+    <p class="sub" style="margin:1rem 0 0">The code repositories are paper-based reconstructions, not the authors' original code. Each README states what was and was not run.</p>
+  </div>
+</section>
 
 <section>
   <div class="wrap">
@@ -401,12 +489,45 @@ footer a:hover{text-decoration:underline}
   </div>
 </section>
 
-<section>
+<section id="certifications">
+  <div class="wrap">
+    <h2 class="sec">Certifications</h2>
+    <p class="sub"></p>
+    <div class="certs">
+      <article class="card">
+        <div class="meta">Microsoft via Coursera · 2026</div>
+        <h3>Machine Learning and AI Applications in Healthcare</h3>
+        <div class="actions"><a href="https://www.coursera.org/learn/machine-learning-and-ai-applications-in-healthcare">View course</a></div>
+      </article>
+      <article class="card">
+        <div class="meta">Stanford University via Coursera · 2026</div>
+        <h3>Evaluations of AI Applications in Healthcare</h3>
+        <div class="actions"><a href="https://www.coursera.org/learn/evaluations-ai-applications-healthcare">View course</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
   <div class="wrap">
     <h2 class="sec">Background</h2>
     <p class="sub"></p>
 
     <div class="timeline">
+      <div class="entry">
+        <div class="when">Mar 2026 – Present</div>
+        <div class="what">
+          <b>Data Analyst</b>
+          <div class="org">Food Bazar Cash &amp; Carry LLC, Michigan, USA</div>
+          <ul>
+            <li>Prepare daily sales reports and analyze point-of-sale data to identify product trends, track sales performance, and uncover growth opportunities</li>
+            <li>Track fast- and slow-moving products to support inventory planning and day-to-day operations</li>
+            <li>Build Excel dashboards that help the team review sales and inventory together</li>
+            <li>Analyze market and sales trends to identify opportunities to improve business performance</li>
+          </ul>
+        </div>
+      </div>
+
       <div class="entry">
         <div class="when">2025</div>
         <div class="what">
@@ -451,7 +572,7 @@ footer a:hover{text-decoration:underline}
   </div>
 </section>
 
-<footer>
+<footer id="contact">
   <div class="wrap">
     <p>Open to data analyst and analytics engineering roles.<br>
       <a href="mailto:sazzad.shehan93@gmail.com">sazzad.shehan93@gmail.com</a> ·
@@ -459,5 +580,47 @@ footer a:hover{text-decoration:underline}
   </div>
 </footer>
 
+
+<script>
+(function(){
+  var walk=document.getElementById('walk'), section=document.getElementById('explore');
+  var current='tb', frame=null;
+  function url(c){return './experiences/Healthcare_AI_3D.html?case='+c;}
+  function mark(c){
+    document.querySelectorAll('.casebar button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.explore===c));});
+    document.getElementById('walkFull').href=url(c);
+  }
+  function load(c){
+    current=c; mark(c);
+    if(!frame){
+      frame=document.createElement('iframe');
+      frame.title='Interactive healthcare AI walkthrough';
+      var idle=document.getElementById('walkIdle'); if(idle)idle.remove();
+      frame.addEventListener('load',function(){
+        try{
+          var d=frame.contentDocument, fit=function(){frame.style.height=Math.ceil(d.body.getBoundingClientRect().height)+'px';};
+          fit(); new frame.contentWindow.ResizeObserver(fit).observe(d.body);
+        }catch(e){}
+      });
+      walk.appendChild(frame);
+    }
+    var target=url(c);
+    if(frame.getAttribute('src')!==target)frame.setAttribute('src',target);
+  }
+  document.querySelectorAll('[data-explore]').forEach(function(b){
+    b.addEventListener('click',function(){
+      load(b.dataset.explore);
+      if(!b.closest('.casebar')){
+        var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+        section.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+      }
+    });
+  });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(e){ if(e[0].isIntersecting){load(current);io.disconnect();} },{rootMargin:'400px 0px'});
+    io.observe(section);
+  } else { load(current); }
+})();
+</script>
 </body>
 </html>

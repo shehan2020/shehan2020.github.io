@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f4ed">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23173b33%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2720%27 text-anchor=%27middle%27 fill=%27%23bef3cf%27%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
+<title>Inside medical AI · Shehan Research Studio</title>
+<style>
+:root{--paper:#f5f5ef;--ink:#142c2c;--muted:#50615d;--line:#cbd4c9;--green:#206355;--mint:#a6e5be;--accent:#bbf0c9;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Inter","Segoe UI",Arial,sans-serif}
+.wrap{width:min(1320px,92%);margin:auto}header{border-bottom:1px solid var(--line)}.top{display:flex;justify-content:space-between;align-items:center;min-height:71px}.brand{font-size:16px;font-weight:650;display:flex;align-items:center;gap:12px;letter-spacing:-.45px}.brand b{padding:0 5px;color:#89998d;font-weight:400}.symbol{background:#173b33;color:#bef3cf;width:34px;height:34px;display:grid;place-items:center;border-radius:9px;font-size:28px;line-height:1}.top a,a{color:var(--green);font-weight:650;text-decoration:none}.top a{color:var(--ink);font-size:14px}a:hover{text-decoration:underline}.intro{display:flex;justify-content:space-between;align-items:end;gap:24px;padding:42px 0 27px}.intro h1{font:normal clamp(44px,5vw,78px)/1.03 Georgia,"Times New Roman",serif;letter-spacing:-.059em;margin:0}.intro h1 span{color:#4f9477}.intro p{margin:10px 0 0;color:var(--muted);font-size:16px}.caseChoose{width:min(100%,320px)}.caseChoose label,.smalltype,.views>span{display:block;font:650 10px/1.4 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}.caseChoose label{margin-bottom:7px;color:var(--muted)}select{width:100%;font-family:inherit;font-size:14px;font-weight:600;color:var(--ink);border:1px solid #bdc9bc;background:#fffefa;border-radius:7px;padding:11px;cursor:pointer}
+.workspace{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(265px,.9fr);border:1px solid #c6d1c4;border-radius:16px;overflow:hidden;background:#fcfcf7}.viewer{min-width:0;border-right:1px solid var(--line)}.canvasframe{position:relative;height:clamp(330px,33vw,440px);background:#142a33;color:#e7f2ec;isolation:isolate}.canvasframe canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}.canvasframe canvas:active{cursor:grabbing}.scenehead,.scenefoot{position:absolute;left:21px;right:21px;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none}.scenehead{top:20px}.scenehead .smalltype{color:#a1ccc5}.scenehead h2{font:normal 27px/1.17 Georgia,serif;margin:4px 0 0;letter-spacing:-.04em}.resetView{pointer-events:auto;border-radius:50%;width:36px;height:36px;background:#18343bc9;color:#c5ece1;border:1px solid #59767b;font-size:20px}.scenefoot{bottom:15px;align-items:center;font-size:11px;color:#e1eeea}.sim{display:inline-flex;align-items:center;gap:6px}.sim i{height:6px;width:6px;border-radius:100%;background:#a8edc1}.views{min-height:58px;display:flex;align-items:center;gap:14px;padding:10px 18px;background:#f0f3eb}.views>span{color:var(--muted)}#cameras{display:flex;flex-wrap:wrap;gap:4px}
+button{cursor:pointer;font-family:inherit;color:inherit}button:disabled{cursor:default;opacity:.42}button:focus-visible,a:focus-visible,select:focus-visible,canvas:focus-visible,input:focus-visible{outline:3px solid #d17b37;outline-offset:-3px}#cameras button,.controls button,#tools button{border:1px solid transparent;background:transparent;border-radius:6px;font-weight:600}#cameras button{padding:7px 9px;font-size:12px}#cameras button[aria-pressed=true]{border-color:#b9cbbd;background:#fffef9}#cameras button:hover{background:#e1eadf}
+.detail{display:flex;flex-direction:column;padding:clamp(20px,2.1vw,37px);min-width:0}.detailtop,.modelinfo>div{display:flex;align-items:center;justify-content:space-between;gap:10px}.detailtop .smalltype,.modelinfo .smalltype{color:var(--green)}#caseTag{font-size:11px;color:var(--muted)}.detail h2{font:normal clamp(29px,2.65vw,41px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:25px 0 13px}.detail p{font-size:15px;color:#4d605c;line-height:1.62;margin:0}.modelinfo{border-top:1px solid var(--line);padding-top:14px;margin-top:auto}.modelinfo strong{font-size:15px;line-height:1.3}.modelinfo .smalltype{margin-bottom:7px}.modelinfo a{font-size:12px;white-space:nowrap}#tools{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}#tools button{padding:6px 10px;border-color:var(--line);font-size:12px}#review{background:#e2f2df!important}#opacityLabel{width:100%;font-size:12px;color:var(--muted)}#opacity{width:100%;accent-color:#337a63}output{float:right}
+.transport{padding:23px 0 24px}.trackHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.trackHead h2{font:normal 25px/1.1 Georgia,serif;letter-spacing:-.04em;margin:0}.controls{display:flex;gap:5px;align-items:center}.controls button{height:35px;min-width:33px;font-size:16px}.controls #play{background:#193e34;color:#fff;font-size:13px;padding:0 15px}.controls button:not(:disabled):hover{box-shadow:inset 0 0 0 1px #8fa899}#steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}#steps button{text-align:left;border:1px solid var(--line);border-radius:9px;background:transparent;min-height:55px;display:flex;align-items:center;gap:10px;padding:9px 12px;font-weight:650;font-size:13px}#steps .num{border:1px solid #aebdaf;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font:11px monospace;flex:none}#steps [aria-current=step]{background:#dff0df;border-color:#78a285}#steps [aria-current=step] .num{background:#254f40;color:#f4fff3;border-color:#254f40}footer{border-top:1px solid var(--line);padding:16px 0 22px;display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+[hidden]{display:none!important}#fallback{height:100%;display:grid;justify-content:center;align-content:center;text-align:center;gap:8px}#flatScan{width:145px;border:1px solid #74958e}
+@media(max-width:850px){.workspace{grid-template-columns:1.6fr 1fr}.views{gap:6px;padding:8px}.views>span{display:none}.detail{padding:20px}.detail h2{font-size:29px}#steps button{gap:6px;padding:8px;font-size:12px}}
+@media(max-width:660px){.wrap{width:92%}.top{min-height:55px}.brand{font-size:14px}.intro{align-items:start;flex-direction:column;gap:16px;padding:24px 0 16px}.intro p{font-size:14px}.caseChoose{width:100%}.workspace{display:block}.viewer{border-right:0;border-bottom:1px solid var(--line)}.canvasframe{height:clamp(266px,67vw,375px)}.scenehead{top:12px}.scenehead,.scenefoot{left:13px;right:13px}.scenehead h2{font-size:22px}.scenehead .smalltype{font-size:9px}.views{min-height:48px;justify-content:center}.detail{padding:17px}.detail h2{margin:10px 0 8px}.detail p{font-size:14px}.modelinfo{padding-top:10px}.modelinfo .smalltype{display:none}#tools:empty{margin:4px}.transport{padding:19px 0}.trackHead h2{font-size:22px}#steps{gap:4px}#steps button{padding:7px 2px;flex-direction:column;justify-content:flex-start;text-align:center;font-size:10px;line-height:1.3}.top a{font-size:12px}footer{font-size:10px;gap:8px}}
+.viewbuttons{display:flex;gap:6px;align-items:center;pointer-events:auto}#flat{background:#19343cc9;color:#daede8;border:1px solid #59767b;border-radius:20px;height:32px;padding:0 10px;font-size:11px}#flat[aria-pressed=true]{background:#d8f6e8;color:#184237}
+
+</style>
+</head>
+<body>
+<header><div class="wrap top"><div class="brand"><span class="symbol" aria-hidden="true">✳</span><span>Shehan <b>/</b> Research Studio</span></div><a href="https://shehan2020.github.io/" target="_blank" rel="noopener">Portfolio ↗</a></div></header>
+<main class="wrap">
+<section class="intro"><div><h1>Inside medical AI<span>.</span></h1><p>Follow an image from acquisition to human review.</p></div>
+<div class="caseChoose"><label for="case">Explore a case</label><select id="case"><option value="tb">Chest X-ray · TB classification</option><option value="wbc">Blood smear · Cell classification</option><option value="mri">Brain MRI · Tumor segmentation</option></select></div></section>
+<div class="workspace">
+ <section class="viewer" aria-label="Interactive clinical scene">
+ <div class="canvasframe" id="frame">
+ <canvas id="scene" aria-label="Interactive 3D scene. Drag to orbit or focus here and use arrow keys." tabindex="0"></canvas>
+ <div id="fallback" hidden><img id="flatScan" alt="Schematic source image"><div id="flatCaption"></div></div>
+ <div class="scenehead"><div><div class="smalltype" id="sceneTag">SCENE 01 / 03</div><h2 id="sceneName">Imaging lab</h2></div><div class="viewbuttons"><button id="flat" aria-pressed="false">2D view</button><button class="resetView" id="resetView" aria-label="Reset camera" title="Reset camera">⟲</button></div></div>
+ <div class="scenefoot"><span id="viewHint">Drag to orbit</span><span class="sim"><i></i> Simulated case</span></div>
+ </div>
+ <div class="views"><span>Camera</span><div id="cameras" role="group" aria-label="Select a scene"><button data-camera="auto">Follow</button><button data-camera="lab">Imaging lab</button><button data-camera="ward">Bedside</button><button data-camera="orbit">Dashboard</button></div></div>
+ </section>
+ <section class="detail" aria-label="Current step">
+ <div class="detailtop"><span class="smalltype" id="stepCounter"></span><span id="caseTag"></span></div>
+ <div aria-live="polite" aria-atomic="true"><h2 id="stepTitle"></h2><p id="explanation"></p></div>
+ <div id="tools"><button id="toggleInput" hidden></button><label for="opacity" id="opacityLabel" hidden>Mask opacity <output id="percent">65%</output><input id="opacity" type="range" min="0" max="100" step="1" value="65"></label><button id="review" hidden>Complete review</button></div>
+ <div class="modelinfo"><span class="smalltype" id="modelLabel"></span><div><strong id="modelName"></strong><a id="paper" target="_blank" rel="noopener">Paper ↗</a></div></div>
+ </section>
+</div>
+<section class="transport" aria-label="Walkthrough navigation"><div class="trackHead"><h2>Image pathway</h2><div class="controls"><button id="back" aria-label="Previous step">←</button><button id="play">▶ Play</button><button id="next" aria-label="Next step">→</button><button id="replay" title="Replay from the beginning" aria-label="Replay from the beginning">↺</button></div></div>
+ <div id="steps" role="group" aria-label="Go to step"></div></section>
+<footer><span>Md Sazzad Hossain Shehan</span><span>Synthetic imagery · Scripted outputs</span></footer>
+</main>
+<script>
+// One state drives all cameras, captions, playback and clinical illustrations.
+const STAGES = ['Acquire','Preprocess','Extract features','Generate output','Review'];
+const CASES = {
+  tb: {
+    name:'Chest X-ray', subtitle:'TB classification', modality:'Radiograph', model:'TBFuseFormer',
+    doi:'10.1007/s44257-026-00092-3', branches:['Swin V2','DINOv2'], output:'TB positive',
+    steps:[
+      ['Acquire the chest image','A scan plane crosses a schematic chest. The framed image represents the radiograph supplied to both model branches.'],
+      ['Prepare one shared input','Resize the grayscale radiograph to 224 × 224, replicate it across three channels, and apply ImageNet normalization. Both branches receive this same input.'],
+      ['Read the image two ways','Swin Transformer V2 extracts hierarchical features. A pretrained DINOv2 encoder contributes a global image representation.'],
+      ['Fuse features and classify','Concatenate the two representations and apply channel attention. The classifier chooses between normal and TB positive. The displayed result is scripted.'],
+      ['Review the radiograph','Compare the source image with the illustrative class output. A reviewer can inspect the image before completing the walkthrough.']
+    ]
+  },
+  wbc: {
+    name:'Blood smear', subtitle:'Cell classification', modality:'Microscopy',model:'Attention-guided WBC fusion',
+    doi:'10.1007/s44257-026-00086-1',branches:['MobileNetV3','DenseNet121','DINOv2'],output:'Neutrophil',
+    steps:[
+      ['Acquire a cell field','A synthetic smear contains a nucleated white cell surrounded by red cells. The inset shows the field used throughout this example.'],
+      ['Frame the target cell','This example uses the cropped, processed condition. Keep one cell region, resize its RGB image to 224 × 224, then apply channel-wise normalization.'],
+      ['Build three representations','MobileNetV3 and DenseNet121 pool convolutional features. DINOv2 supplies a CLS token. Each branch projects its output to 512 dimensions.'],
+      ['Attend across the branches','Self-attention combines the three embeddings. The five output classes are basophil, eosinophil, lymphocyte, monocyte and neutrophil. The illustrated output is neutrophil.'],
+      ['Review cell morphology','Compare the cell image and the illustrative label. The lobed nucleus is visible in this deliberately simplified example.']
+    ]
+  },
+  mri: {
+    name:'Brain MRI', subtitle:'Tumor segmentation', modality:'Axial slice',model:'Illustrative segmentation',
+    doi:null,branches:['Local features','Context'],output:'Region mask',
+    steps:[
+      ['Acquire an axial slice','The scan plane moves across a synthetic brain volume. The inset shows an axial slice with a region chosen for this demonstration.'],
+      ['Standardize the slice','Map the synthetic slice to a consistent grayscale range and input grid while preserving the spatial position of the illustrative region.'],
+      ['Encode tissue patterns','The illustration separates local intensity patterns and wider spatial context. A decoder can use both to produce a spatial output.'],
+      ['Reveal the segmentation','A mask marks individual pixels on the slice. Adjust overlay opacity to inspect its boundary against the original grayscale anatomy.'],
+      ['Inspect the mask boundary','Switch between the source and output, or adjust the mask opacity. This case demonstrates segmentation and is independent of the two cited classification studies.']
+    ]
+  }
+};
+function initial(){return {caseKey:'tb',step:0,camera:'auto',playing:false,reviewed:false,original:false,opacity:65};}
+function visibleScene(s){return s.camera==='auto'?['lab','lab','orbit','orbit','ward'][s.step]:s.camera;}
+function update(s,a){
+  const move = n=>({...s,step:Math.max(0,Math.min(4,n)),playing:false,reviewed:false,original:false});
+  switch(a.kind){
+    case 'case': return Object.hasOwn(CASES,a.key)?{...initial(),caseKey:a.key}:s;
+    case 'scene': return ['lab','orbit','ward','auto'].includes(a.key)?{...s,camera:a.key}:s;
+    case 'jump': return Number.isFinite(a.step)?move(Math.round(a.step)):s;
+    case 'next': return move(s.step+1);
+    case 'back': return move(s.step-1);
+    case 'advance': return s.playing?{...move(s.step+1),playing:s.step<3}:s;
+    case 'play': return s.step===4?{...initial(),caseKey:s.caseKey,camera:s.camera,playing:true}:{...s,playing:true};
+    case 'pause': return {...s,playing:false};
+    case 'replay': return {...initial(),caseKey:s.caseKey,camera:s.camera,playing:true};
+    case 'review': return s.step===4?{...s,reviewed:true,playing:false}:s;
+    case 'input': return s.step>=3?{...s,original:!s.original}:s;
+    case 'overlay': return Number.isFinite(a.value)?{...s,opacity:Math.max(0,Math.min(100,a.value))}:s;
+    default:return s;
+  }
+}
+if(typeof module!=='undefined' && module.exports) module.exports={initial,update,visibleScene,CASES};
+
+// Orthographic software renderer. All geometry uses XYZ world coordinates;
+// each frame is projected from the active camera and depth-sorted.
+const TAU=Math.PI*2;
+const blend=(a,b,t)=>a+(b-a)*t;
+function seedRandom(seed){
+  return ()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;};
+}
+function frameRenderer(canvas,yaw,tilt){
+  const ctx=canvas.getContext('2d');
+  if(!ctx)return null;
+  const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(window.devicePixelRatio||1,1.75);
+  if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){
+    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  }
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const scale=Math.min(w/10.9,h/6.6);
+  const cy=Math.cos(yaw),sy=Math.sin(yaw),ct=Math.cos(tilt),st=Math.sin(tilt);
+  const paint=[],hits=[];
+  function project([x,y,z]){
+    const depth=z*cy+x*sy;
+    return [w*.5+(x*cy-z*sy)*scale,h*(.52-.12*Math.max(0,tilt-.25)/.55)+(-(y-2)*ct+depth*st)*scale,depth*ct+(y-2)*st];
+  }
+  function enqueue(points,draw,bias=0){
+    const projected=points.map(project);
+    paint.push([projected.reduce((sum,p)=>sum+p[2],0)/points.length+bias,()=>draw(projected)]);
+  }
+  function path(points,fill,stroke,width=1,closed=true,bias=0){
+    enqueue(points,ps=>{
+      ctx.beginPath();ctx.moveTo(ps[0][0],ps[0][1]);
+      for(const [x,y] of ps.slice(1))ctx.lineTo(x,y);
+      if(closed)ctx.closePath();
+      if(fill){ctx.fillStyle=fill;ctx.fill();}
+      if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}
+    },bias);
+  }
+  function line(points,color,width=1,bias=0){path(points,null,color,width,false,bias);}
+  function dot(pos,r,color){
+    enqueue([pos],([[x,y]])=>{ctx.beginPath();ctx.arc(x,y,Math.max(.7,r*scale),0,TAU);ctx.fillStyle=color;ctx.fill();});
+  }
+  function ring(x,y,z,rx,rz,color,width=1){
+    const p=Array.from({length:65},(_,i)=>[x+rx*Math.cos(TAU*i/64),y,z+rz*Math.sin(TAU*i/64)]);
+    line(p,color,width);
+  }
+  function disc(x,y,z,r,height,top,side){
+    const baseLayer=y<.4?-10+y:0;
+    const surface=[];
+    for(let i=0;i<48;i++){
+      const a=TAU*i/48,b=TAU*(i+1)/48;
+      const p=[x+r*Math.cos(a),y,z+r*Math.sin(a)],q=[x+r*Math.cos(b),y,z+r*Math.sin(b)];
+      surface.push(p);
+      path([p,q,[q[0],y-height,q[2]],[p[0],y-height,p[2]]],side,null,1,true,baseLayer);
+    }
+    path(surface,top,null,1,true,baseLayer+.01);
+  }
+  function box(x,y,z,dx,dy,dz,col){
+    const v=(i,j,k)=>[x+dx*i/2,y+dy*j/2,z+dz*k/2];
+    const face=(a,b,c,d,f)=>path([a,b,c,d],f);
+    face(v(-1,1,-1),v(1,1,-1),v(1,1,1),v(-1,1,1),col[0]);
+    face(v(-1,-1,1),v(1,-1,1),v(1,1,1),v(-1,1,1),col[1]);
+    face(v(-1,-1,-1),v(1,-1,-1),v(1,1,-1),v(-1,1,-1),col[1]);
+    for(const i of [-1,1])face(v(i,-1,-1),v(i,-1,1),v(i,1,1),v(i,1,-1),col[2]);
+  }
+  function ellipsoid(x,y,z,rx,ry,rz,base){
+    // Shaded mesh with the light above the camera and to its left.
+    const v=(a,b)=>[x+rx*Math.cos(b)*Math.cos(a),y+ry*Math.sin(b),z+rz*Math.cos(b)*Math.sin(a)];
+    for(let j=0;j<9;j++)for(let i=0;i<18;i++){
+      const a=TAU*i/18,b=-Math.PI/2+j*Math.PI/9,am=a+TAU/36,bm=b+Math.PI/18;
+      const nx=Math.cos(am)*Math.cos(bm),ny=Math.sin(bm),nz=Math.sin(am)*Math.cos(bm);
+      if(nx*sy*ct+ny*st+nz*cy*ct<-.15)continue;
+      const light=.65+.33*Math.max(-.5,-.44*nx+.73*ny+.52*nz);
+      const color='rgb('+base.map(c=>Math.round(c*light)).join(',')+')';
+      path([v(a,b),v(a+TAU/18,b),v(a+TAU/18,b+Math.PI/9),v(a,b+Math.PI/9)],color,color,.45);
+    }
+  }
+  function label(pos,txt,color='#c5fff0',size=11){
+    enqueue([pos],([[x,y]])=>{ctx.font='600 '+size+'px monospace';ctx.fillStyle=color;ctx.textAlign='center';ctx.fillText(txt,x,y);},.08);
+  }
+  // A textured quadrilateral in 3D. Orthographic projection allows affine mapping.
+  function panel(x,y,z,ww,hh,texture){
+    const pts=[[x-ww/2,y+hh/2,z],[x+ww/2,y+hh/2,z],[x-ww/2,y-hh/2,z]];
+    enqueue(pts,([a,b,c])=>{
+      ctx.save();ctx.transform((b[0]-a[0])/texture.width,(b[1]-a[1])/texture.width,
+        (c[0]-a[0])/texture.height,(c[1]-a[1])/texture.height,a[0],a[1]);
+      ctx.drawImage(texture,0,0);ctx.restore();
+    });
+  }
+  function floor(accent){
+    for(let i=-8;i<=8;i++){
+      line([[i,-.21,-7],[i,-.21,7]],accent,.6,-20);
+      line([[-8,-.21,i],[8,-.21,i]],accent,.6,-20);
+    }
+  }
+  function flush(bg,glow){
+    ctx.clearRect(0,0,w,h);
+    const grad=ctx.createRadialGradient(w*.52,h*.53,2,w*.51,h*.48,w*.73);
+    grad.addColorStop(0,glow);grad.addColorStop(1,bg);ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
+    ctx.lineJoin='round';ctx.lineCap='round';
+    paint.sort((a,b)=>a[0]-b[0]).forEach(item=>item[1]());
+  }
+  return {path,line,dot,ring,disc,box,ellipsoid,label,panel,project,flush,floor,hits};
+}
+
+const textures=new Map();
+function scanTexture(key,processed=false,mask=0){
+  const cacheKey=key+'-'+processed+'-'+mask;
+  if(textures.has(cacheKey))return textures.get(cacheKey);
+  const c=document.createElement('canvas');c.width=240;c.height=240;
+  const g=c.getContext('2d'), rnd=seedRandom(73);
+  const el=(x,y,rx,ry,col,rot=0)=>{g.beginPath();g.ellipse(x,y,rx,ry,rot,0,TAU);g.fillStyle=col;g.fill();};
+  g.fillStyle=key==='wbc'?'#e9cbd3':'#08141a';g.fillRect(0,0,240,240);
+  if(key==='tb'){
+    el(120,129,91,111,'#799196');
+    for(const d of [-1,1]){
+      el(120+d*39,124,32,77,'#192e37',d*.12);
+      for(let i=0;i<10;i++){
+        g.beginPath();g.moveTo(120+d*8,47+i*14);g.quadraticCurveTo(120+d*32,47+i*15,120+d*72,69+i*12);
+        g.strokeStyle='#a3bdc09a';g.lineWidth=3.6;g.stroke();
+      }
+    }
+    el(133,168,26,35,'#829b9e',.3);g.fillStyle='#a2b9b65c';g.fillRect(117,20,6,194);
+  } else if(key==='wbc'){
+    for(let i=0;i<80;i++){const x=rnd()*240,y=rnd()*240,r=6+rnd()*9;el(x,y,r*1.3,r,'#c87f95',rnd());el(x,y,r*.48,r*.5,'#ddb0b9');}
+    el(121,122,52,48,'#ab8cba');el(121,122,48,44,'#dfcedf');
+    for(let i=0;i<130;i++){const a=rnd()*TAU,r=Math.sqrt(rnd())*43;el(121+Math.cos(a)*r,122+Math.sin(a)*r,1.1,1.2,'#b695ae');}
+    for(const [x,y,t] of [[102,117,-.4],[125,103,.6],[138,129,-.4]])el(x,y,12,20,'#684779',t);
+    if(processed){const clipped=document.createElement('canvas');clipped.width=clipped.height=240;clipped.getContext('2d').drawImage(c,50,50,140,140,0,0,240,240);g.drawImage(clipped,0,0);}
+  }else{
+    el(120,120,83,103,'#c4cdcf');el(120,120,78,97,'#45545a');
+    for(const d of [-1,1]){
+      el(120+d*33,120,39,85,'#899295',d*.055);
+      for(let i=0;i<15;i++){const y=48+i*10;g.beginPath();g.moveTo(120+d*9,y);
+        g.bezierCurveTo(120+d*58,y-13,120+d*22,y+18,120+d*(47+12*Math.sin(i)),y+4);
+        g.strokeStyle='#586267';g.lineWidth=2;g.stroke();}
+      el(120+d*10,120,6,22,'#36434a',d*.3);
+    }
+    el(153,108,15,18,'#c4c9c6',.23);
+  }
+  if(key!=='wbc'){
+    const im=g.getImageData(0,0,240,240);
+    for(let i=0;i<im.data.length;i+=4){
+      const noise=(rnd()-.5)*12;
+      for(let j=0;j<3;j++)im.data[i+j]=Math.min(255,Math.max(0,(im.data[i+j]+noise)*(processed?1.06:1)));
+    }g.putImageData(im,0,0);
+  }
+  if(key==='mri'&&mask){el(153,108,15,18,'rgba(250,132,97,'+mask/100+')',.23);}
+  // Limit slider-generated texture retention.
+  if(textures.size>40)textures.clear();
+  textures.set(cacheKey,c);return c;
+}
+
+function lungVolume(r,phase){
+  const pos=(d,t,a)=>{
+    const radius=Math.pow(Math.max(0,Math.sin(Math.PI*Math.pow(t,.55))),.55)*(1.13-.15*t);
+    const inner=Math.max(0,-d*Math.cos(a));
+    const notch=(d===1?.20:.08)*inner*Math.exp(-Math.pow((t-.47)/.19,2));
+    return [d*(.64+.15*(1-t)-.11*t)+.77*radius*Math.cos(a)+d*notch,
+      .72+3.52*t+(.22*inner+.13*Math.sin(a))*(1-t),.74*radius*Math.sin(a)-.05];
+  };
+  for(const d of [-1,1]){
+    for(let j=1;j<30;j++){
+      const t=j/30,points=Array.from({length:45},(_,i)=>pos(d,t,i*TAU/44));
+      r.line(points,'rgba(111,246,222,'+(.20+.18*Math.sin(t*Math.PI))+')',.9);
+      for(let i=0;i<38;i+=2)r.dot(pos(d,t,(i+j*.4)*TAU/38),.012,'#9effe3');
+    }
+    for(let i=0;i<14;i++)r.line(Array.from({length:25},(_,j)=>pos(d,j/24,i*TAU/14)),'#70dac553',.85);
+    for(let i=0;i<7;i++){
+      const y=2.75-i*.23;
+      r.line([[d*.14,3.45,0],[d*.56,2.76,.12],[d*.65,y,.19],[d*(.96+i*.018),y-.25,.24]],'#c0ffecb0',1.6);
+    }
+  }
+  for(let i=0;i<9;i++)r.ring(0,3.5+i*.105,-.03,.13,.13,'#c6fff5a8',1.6);
+  r.line([[0,4.35,0],[0,3.45,0],[-.60,2.78,0]],'#b3f9e6',1.5);
+  r.line([[0,3.45,0],[.60,2.78,0]],'#b3f9e6',1.5);
+}
+function cellVolume(r){
+  r.ellipsoid(0,2.32,0,1.28,1.02,1.12,[191,156,205]);
+  for(const [x,y,z] of [[-.44,2.36,.73],[.04,2.65,.88],[.48,2.23,.78]])r.ellipsoid(x,y,z,.39,.38,.32,[111,75,144]);
+  const rng=seedRandom(49);
+  for(let i=0;i<78;i++){
+    const a=rng()*TAU,t=rng()*Math.PI;
+    r.dot([1.29*Math.sin(t)*Math.cos(a),2.32+1.03*Math.cos(t),1.13*Math.sin(t)*Math.sin(a)],.025,'#e5cce5');
+  }
+  for(const [x,y,z] of [[-1.65,1.25,.1],[1.62,2.92,-.5],[.95,1.06,.95]])r.ellipsoid(x,y,z,.39,.12,.32,[200,130,153]);
+}
+function brainVolume(r){
+  for(const d of [-1,1]){
+    r.ellipsoid(d*.55,2.35,0,.70,1.00,.99,[174,180,203]);
+    for(let j=0;j<12;j++){
+      const t=(j+.5)/12*Math.PI,y=2.35+Math.cos(t)*1.02,rad=Math.sin(t);
+      r.line(Array.from({length:54},(_,i)=>{
+        const a=TAU*i/53;
+        return [d*.55+.705*rad*Math.cos(a),y+.06*Math.sin(6*a+j),rad*Math.sin(a)];
+      }),'#656b8eb0',1.3);
+    }
+  }
+}
+
+function monitor(r,s,x,y,z,w,h){
+  r.box(x,y,z-.08,w+.12,h+.12,.12,['#789eab','#284554','#597581']);
+  r.panel(x,y,z+.01,w,h,scanTexture(s.caseKey,s.step>0&&!s.original,s.caseKey==='mri'&&s.step>=3&&!s.original?Math.round(s.opacity*(s.reveal??1)):0));
+}
+function lab(r,s,t){
+  r.floor('#51adac2c');
+  r.disc(0,.12,0,2.54,.28,'#25454f','#152a36');
+  r.disc(0,.20,0,2.25,.08,'#173842','#395963');
+  for(const radius of [1.63,1.87,2.17,2.48])r.ring(0,.23,0,radius,radius,'#78ecdd',radius===2.17?2.4:.95);
+  for(let i=0;i<60;i++){
+    const a=i*TAU/60,inner=i%5===0?2.25:2.35;
+    r.line([[Math.cos(a)*inner,.24,Math.sin(a)*inner],[Math.cos(a)*2.43,.24,Math.sin(a)*2.43]],'#8df7df',1);
+  }
+  if(s.caseKey==='tb')lungVolume(r,t);else if(s.caseKey==='wbc')cellVolume(r);else brainVolume(r);
+  if(s.step<2){
+    const y=.9+3*(.5+.5*Math.sin(t*.95-.14));
+    r.path([[-1.65,y,-1],[1.65,y,-1],[1.65,y,1],[-1.65,y,1]],'#74fbdb1c','#8cffdf9c',1.1);
+  }else{
+    for(let i=0;i<CASES[s.caseKey].branches.length;i++){
+      const x=-.65+i*.62;
+      r.line([[x,3.35,-.8],[x,3.8,-1.1],[1.7,3.8,-1.1]],'#8ef7df',1.7);
+    }
+  }
+  monitor(r,s,-3.05,2.48,-.9,1.48,1.48);
+  r.label([-3.04,3.48,-.87],s.step===0?'SOURCE IMAGE':'MODEL INPUT','#a4d6cf',10);
+  r.box(-3.05,.79,-.9,.08,1.7,.09,['#537f80','#254552','#416371']);
+  r.line([[1.05,2.4,.3],[1.92,2.94,.3],[3.32,2.94,.3]],'#8af5d897',1.1);
+  r.dot([1.05,2.4,.3],.045,'#d3fff1');
+  const label=s.step>=3&&!s.original?CASES[s.caseKey].output.toUpperCase():['SCAN PLANE','INPUT GRID','FEATURE MAP'][Math.min(s.step,2)];
+  r.label([2.67,3.08,.3],label,'#bcf8e2',10);
+}
+
+function ward(r,s,t){
+  r.floor('#ac89ca29');
+  r.disc(0,.08,0,3.82,.20,'#363049','#25223a');
+  r.ring(0,.10,0,3.64,3.64,'#a28db8',1);
+  // Wheeled examination bed with pillow, patient, blanket, rails and caster frame.
+  for(const x of [-1.55,1.55])for(const z of [-.56,.56]){
+    r.box(x,.56,z,.12,.78,.12,['#acb1be','#7a8298','#555a76']);
+    r.ellipsoid(x,.21,z,.17,.17,.11,[83,87,116]);
+  }
+  r.box(0,.95,0,4.1,.22,1.72,['#e0dee9','#aab4c6','#8692aa']);
+  r.box(0,1.13,0,4.04,.19,1.66,['#d6d1e7','#c4bed7','#a397b6']);
+  r.ellipsoid(-1.43,1.31,0,.43,.26,.6,[241,234,241]);
+  r.ellipsoid(-1.39,1.54,0,.31,.33,.30,[204,158,145]);
+  r.ellipsoid(-1.58,1.59,-.02,.21,.27,.28,[85,63,78]);
+  r.ellipsoid(.29,1.37,.02,1.35,.32,.65,[145,127,177]);
+  for(const z of [-.8,.8])r.line([[-.81,1.02,z],[-.81,1.43,z],[.96,1.43,z],[.96,1.02,z]],'#d1c8df',2.2);
+  // Clinician in a coat, with arms pointing to the review screen.
+  const x=1.64,z=-1.13;
+  for(const dx of [-.19,.19]){r.box(x+dx,.72,z,.27,1.16,.3,['#5e697c','#536072','#434c63']);r.ellipsoid(x+dx,.2,z+.1,.20,.12,.27,[62,56,77]);}
+  r.ellipsoid(x,2.01,z,.48,.91,.34,[224,221,236]);
+  r.ellipsoid(x,3.03,z,.28,.35,.27,[200,151,134]);
+  r.ellipsoid(x,3.25,z-.04,.28,.18,.28,[74,54,77]);
+  r.line([[x-.35,2.47,z+.02],[x-.56,2.13,z+.2],[x-.94,2.39,z+.19]],'#c8c2d9',8);
+  r.dot([x-.94,2.39,z+.19],.09,'#e1b6a5');
+  // Coat lapels, pocket, badge and facial features remain attached while orbiting.
+  r.path([[x-.20,2.67,z+.23],[x,2.49,z+.36],[x-.12,2.20,z+.35]],'#a1abc7');
+  r.path([[x+.20,2.67,z+.23],[x,2.49,z+.36],[x+.10,2.20,z+.35]],'#bdc5d7');
+  r.line([[x,2.40,z+.35],[x,1.64,z+.34]],'#c4c3d7',1.4);
+  r.box(x+.23,2.24,z+.32,.16,.11,.035,['#92c8c3','#86c1b5','#56978b']);
+  r.line([[x+.37,2.43,z],[x+.48,2.10,z+.12],[x+.40,1.92,z+.24]],'#c1bbd3',7);
+  r.dot([x+.40,1.9,z+.24],.08,'#ddb1a1');
+  for(const dx of [-.09,.09])r.dot([x+dx,3.06,z+.25],.018,'#59464b');
+  // Companion robot from the bedside reference.
+  r.ellipsoid(-2.62,.62,1.0,.3,.46,.27,[219,211,231]);r.ellipsoid(-2.62,1.23,1,.39,.29,.31,[223,221,233]);
+  r.ellipsoid(-2.60,1.22,1.24,.28,.18,.10,[59,55,83]);
+  for(const dx of [-.096,.096])r.dot([-2.61+dx,1.25,1.335],.04,'#b7fbeb');
+  const mx=-.62,mz=-2.48;
+  monitor(r,s,mx,2.95,mz,1.69,1.58);
+  r.label([mx,4.03,mz],'REVIEW DISPLAY','#e2cdef',10);
+  r.label([mx,1.9,mz+.02],s.step>=3&&!s.original?CASES[s.caseKey].output.toUpperCase():'SOURCE IMAGE','#f1dfff',11);
+  if(s.step<4)r.ring(-2.62,.13,1,.52+.04*Math.sin(t*2),.52,'#c8a3ef',1.8);
+}
+
+const DASH_COLORS=['#65c5bd','#7fa5dd','#a19bcf','#e89375','#d4c684'];
+function dashboard(r,s,t){
+  r.floor('#57a5b229');
+  r.disc(0,.24,0,3.47,.36,'#324955','#162b38');
+  r.ring(0,.26,0,3.35,3.35,'#b9ddd9',1);
+  function pt(a,rad,y){return [Math.cos(a)*rad,y,Math.sin(a)*rad];}
+  for(let i=0;i<5;i++){
+    const active=i===s.step,top=active?.81:.52,from=-1.85+i*TAU/5+.028,to=from+TAU/5-.06;
+    const upper=[],inner=[];
+    for(let j=0;j<=20;j++){
+      const a=blend(from,to,j/20);
+      upper.push(pt(a,3.0,top));inner.push(pt(a,1.82,top));
+      if(j>0){
+        const prev=upper[j-1];
+        r.path([prev,upper[j],pt(a,3.0,.25),[prev[0],.25,prev[2]]],active?'#367f7c':'#304955');
+      }
+    }
+    r.path([...upper,...inner.reverse()],DASH_COLORS[i],active?'#ebfff8':'#44606c',active?2:1);
+    const avg=(from+to)/2,anchor=pt(avg,2.42,top+.06);
+    r.label(anchor,String(i+1),'#112c39',15);
+    r.hits.push({step:i,polygon:[...upper,...inner].map(v=>r.project(v))});
+    if(active)r.dot(pt(avg,3.16,top+.07),.055,'#eaffee');
+  }
+  r.disc(0,.84,0,1.43,.57,'#355361','#213b4a');
+  r.ring(0,.86,0,1.29,1.29,'#abdace',1.8);
+  // Outboard stage counter and a small input/output stack echo the analytics reference.
+  for(let i=0;i<5;i++){
+    const height=i<=s.step?.24+.19*i:.15;
+    r.box(-3.60+i*.18,height/2+.3,-1.47,.10,height,.13,['#9bd6bf','#59988d','#477780']);
+  }
+  r.label([-3.25,1.72,-1.48],'PATHWAY','#a9cec7',9);
+  r.line([[3.10,.38,-1.6],[3.39,1.36,-1.6],[3.96,1.36,-1.6]],'#91c6c5',1);
+  r.label([3.64,1.56,-1.6],String(s.step+1)+' / 5','#d3e9df',10);
+  const data=CASES[s.caseKey];
+  if(s.step===2){
+    data.branches.forEach((b,i)=>{
+      const x=(i-(data.branches.length-1)/2)*1.58;
+      r.box(x,2.67,-.31,1.38,.55,.30,['#87b4af','#2a5360','#487981']);
+      r.label([x,2.62,-.135],b,'#f0fff6',10);
+      r.line([[x,2.38,-.31],[x,2.08,0],[0,1.54,.12]],DASH_COLORS[i],2.2);
+      const a=(t*.43+i*.3)%1;
+      r.dot([x*(1-a),2.02-.48*a,.12*a],.055,'#ecffe8');
+    });
+    r.label([0,1.26,.22],s.caseKey==='mri'?'DECODER':'FEATURE FUSION','#ecfff3',10);
+  }else{
+    monitor(r,s,0,2.14,-.18,1.82,1.68);
+    r.label([0,3.28,-.12],s.step>=3&&!s.original?data.output.toUpperCase():data.modality.toUpperCase(),'#dcfff1',11);
+  }
+}
+
+const $=id=>document.getElementById(id);
+const canvas=$('scene');
+const scenes={
+  lab:{name:'Imaging lab',number:'01',yaw:.27,tilt:.25,background:'#091b27',glow:'#22444a',draw:lab},
+  ward:{name:'Bedside review',number:'02',yaw:-.22,tilt:.29,background:'#241c38',glow:'#584864',draw:ward},
+  orbit:{name:'Decision dashboard',number:'03',yaw:.14,tilt:.63,background:'#122334',glow:'#34545b',draw:dashboard}
+};
+const keyFromUrl=new URLSearchParams(location.search).get('case')||location.hash.slice(1);
+let state=update(initial(),{kind:'case',key:keyFromUrl});
+let angle=0,elevation=0,drag=null,hitAreas=[],frameId=0,elapsed=0,lastTime=null,phase=0;
+let inView=true, reveal=1;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const hasContext=Boolean(canvas.getContext('2d'));
+let flat=!hasContext||(typeof innerWidth==='number'&&innerWidth<=660);
+const stepTime=4400;
+function render(){
+  const model=CASES[state.caseKey],camera=visibleScene(state),info=scenes[camera];
+  $('case').value=state.caseKey;
+  $('sceneTag').textContent='SCENE '+info.number+' / 03';
+  $('sceneName').textContent=info.name;
+  $('stepCounter').textContent='STEP '+String(state.step+1).padStart(2,'0')+' / 05';
+  $('caseTag').textContent=model.modality;
+  $('stepTitle').textContent=state.reviewed?'Review complete':model.steps[state.step][0];
+  $('explanation').textContent=state.reviewed?'You have followed this case from acquisition through review. Replay the sequence or explore another case.':model.steps[state.step][1];
+  $('modelName').textContent=model.model;
+  $('modelLabel').textContent=model.doi?'Published model':'Educational example';
+  $('paper').hidden=!model.doi;
+  if(model.doi)$('paper').href='https://doi.org/'+model.doi;else $('paper').removeAttribute('href');
+  $('toggleInput').hidden=state.step<3;
+  $('toggleInput').textContent=state.original?'Show output':'Show source';
+  $('review').hidden=state.step!==4||state.reviewed;
+  $('opacityLabel').hidden=state.caseKey!=='mri'||state.step<3||state.original;
+  $('opacity').value=state.opacity;$('percent').textContent=state.opacity+'%';
+  $('play').textContent=state.playing?'Ⅱ Pause':state.step===4?'↺ Replay':'▶ Play';
+  $('back').disabled=state.step===0;$('next').disabled=state.step===4;
+  for(const b of $('steps').children){
+    if(Number(b.dataset.step)===state.step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+  }
+  for(const b of $('cameras').children)b.setAttribute('aria-pressed',String(b.dataset.camera===state.camera));
+  $('viewHint').textContent=flat?'Source / output view':camera==='orbit'?'Drag to orbit · Select a ring segment':'Drag to orbit';
+  canvas.hidden=flat;$('fallback').hidden=!flat;$('flat').disabled=!hasContext;
+  $('resetView').disabled=flat;$('flat').setAttribute('aria-pressed',String(flat));
+  $('flat').textContent=flat?'3D view':'2D view';
+  if(flat){
+    $('flatScan').hidden=!hasContext;
+    if(hasContext)$('flatScan').src=scanTexture(state.caseKey,state.step>0&&!state.original,state.step>=3&&!state.original?state.opacity:0).toDataURL();
+    const description=state.step===2?model.branches.join(' + '):state.step>=3&&!state.original?model.output:model.modality;
+    $('flatCaption').textContent=description;
+  }
+  draw();
+}
+function draw(){
+  if(flat || !inView || document.hidden)return;
+  const scene=scenes[visibleScene(state)];
+  const r=frameRenderer(canvas,scene.yaw+angle,Math.max(.09,Math.min(1.1,scene.tilt+elevation)));
+  if(!r)return;
+  scene.draw(r,{...state,reveal},phase);
+  r.flush(scene.background,scene.glow);hitAreas=r.hits;
+}
+function act(action){
+  const before=state, previousScene=visibleScene(state);
+  state=update(state,action);
+  if(before.step!==state.step || ['case','replay'].includes(action.kind) || (action.kind==='play'&&before.step===4)){
+    elapsed=0;phase=0;
+    reveal=action.kind==='advance'&&state.step===3&&!reduced.matches?0:1;
+  }
+  if(visibleScene(state)!==previousScene||action.kind==='case'){angle=0;elevation=0;}
+  render();schedule();
+}
+function tick(now){
+  frameId=0;
+  if(!state.playing||!inView||document.hidden){lastTime=null;return;}
+  const dt=lastTime===null?0:Math.min(200,now-lastTime);
+  lastTime=now;elapsed+=dt;
+  if(!reduced.matches){phase+=dt/1000;reveal=Math.min(1,reveal+dt/1100);}
+  if(elapsed>=stepTime)act({kind:'advance'});else if(!reduced.matches)draw();
+  schedule();
+}
+function schedule(){
+  if(!state.playing||!inView||document.hidden){
+    cancelAnimationFrame(frameId);frameId=0;lastTime=null;return;
+  }
+  if(!frameId)frameId=requestAnimationFrame(tick);
+}
+for(const [i,name] of STAGES.entries()){
+ const b=document.createElement('button');
+ b.dataset.step=i;
+ const number=document.createElement('span');number.className='num';number.textContent=i+1;number.setAttribute('aria-hidden','true');
+ b.append(number,document.createTextNode(name));b.addEventListener('click',()=>act({kind:'jump',step:i}));$('steps').append(b);
+}
+for(const b of $('cameras').children)b.onclick=()=>act({kind:'scene',key:b.dataset.camera});
+$('case').onchange=e=>act({kind:'case',key:e.target.value});
+$('play').onclick=()=>act({kind:state.playing?'pause':'play'});
+for(const k of ['next','back','review','replay'])$(k).onclick=()=>act({kind:k});
+$('toggleInput').onclick=()=>act({kind:'input'});
+$('opacity').oninput=e=>act({kind:'overlay',value:Number(e.target.value)});
+$('flat').onclick=()=>{flat=!flat;render();};
+$('resetView').onclick=()=>{angle=elevation=0;draw();};
+canvas.onkeydown=e=>{
+ const shifts={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]};
+ if(!shifts[e.key])return;e.preventDefault();
+ angle+=shifts[e.key][0];elevation=Math.max(-.5,Math.min(.8,elevation+shifts[e.key][1]));draw();
+};
+function inside(x,y,poly){
+  let result=false;
+  for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+    const [a,b]=poly[i],[c,d]=poly[j];
+    if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)result=!result;
+  }
+  return result;
+}
+canvas.onpointerdown=e=>{
+ if(!e.isPrimary || e.button!==0)return;
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw:angle,pitch:elevation,moved:false};
+ canvas.setPointerCapture(e.pointerId);
+};
+canvas.onpointermove=e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(Math.abs(dx)+Math.abs(dy)>5)drag.moved=true;
+ if(drag.moved){angle=drag.yaw-dx*.008;elevation=Math.max(-.5,Math.min(.8,drag.pitch+dy*.004));draw();}
+};
+canvas.onpointerup=e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ if(!drag.moved && visibleScene(state)==='orbit'){
+   const rect=canvas.getBoundingClientRect();
+   const hit=hitAreas.find(a=>inside(e.clientX-rect.left,e.clientY-rect.top,a.polygon));
+   if(hit)act({kind:'jump',step:hit.step});
+ }
+ drag=null;
+};
+canvas.onpointercancel=canvas.onlostpointercapture=()=>{drag=null;};
+document.addEventListener('visibilitychange',()=>{schedule();if(!document.hidden)draw();});
+new ResizeObserver(draw).observe($('frame'));
+new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;draw();schedule();}).observe($('frame'));
+render();
+
+</script>
+</body></html>
