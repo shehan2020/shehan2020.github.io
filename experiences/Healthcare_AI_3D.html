@@ -17,6 +17,7 @@ button{cursor:pointer;font-family:inherit;color:inherit}button:disabled{cursor:d
 @media(max-width:850px){.workspace{grid-template-columns:1.6fr 1fr}.views{gap:6px;padding:8px}.views>span{display:none}.detail{padding:20px}.detail h2{font-size:29px}#steps button{gap:6px;padding:8px;font-size:12px}}
 @media(max-width:660px){.wrap{width:92%}.top{min-height:55px}.brand{font-size:14px}.intro{align-items:start;flex-direction:column;gap:16px;padding:24px 0 16px}.intro p{font-size:14px}.caseChoose{width:100%}.workspace{display:block}.viewer{border-right:0;border-bottom:1px solid var(--line)}.canvasframe{height:clamp(266px,67vw,375px)}.scenehead{top:12px}.scenehead,.scenefoot{left:13px;right:13px}.scenehead h2{font-size:22px}.scenehead .smalltype{font-size:9px}.views{min-height:48px;justify-content:center}.detail{padding:17px}.detail h2{margin:10px 0 8px}.detail p{font-size:14px}.modelinfo{padding-top:10px}.modelinfo .smalltype{display:none}#tools:empty{margin:4px}.transport{padding:19px 0}.trackHead h2{font-size:22px}#steps{gap:4px}#steps button{padding:7px 2px;flex-direction:column;justify-content:flex-start;text-align:center;font-size:10px;line-height:1.3}.top a{font-size:12px}footer{font-size:10px;gap:8px}}
 .viewbuttons{display:flex;gap:6px;align-items:center;pointer-events:auto}#flat{background:#19343cc9;color:#daede8;border:1px solid #59767b;border-radius:20px;height:32px;padding:0 10px;font-size:11px}#flat[aria-pressed=true]{background:#d8f6e8;color:#184237}
+.progressbar{height:3px;background:#dfe7dc}.progressbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2b8a6c,#7fd9b2)}
 
 </style>
 </head>
@@ -33,6 +34,7 @@ button{cursor:pointer;font-family:inherit;color:inherit}button:disabled{cursor:d
  <div class="scenehead"><div><div class="smalltype" id="sceneTag">SCENE 01 / 03</div><h2 id="sceneName">Imaging lab</h2></div><div class="viewbuttons"><button id="flat" aria-pressed="false">2D view</button><button class="resetView" id="resetView" aria-label="Reset camera" title="Reset camera">⟲</button></div></div>
  <div class="scenefoot"><span id="viewHint">Drag to orbit</span><span class="sim"><i></i> Simulated case</span></div>
  </div>
+ <div class="progressbar" aria-hidden="true"><i id="progress"></i></div>
  <div class="views"><span>Camera</span><div id="cameras" role="group" aria-label="Select a scene"><button data-camera="auto">Follow</button><button data-camera="lab">Imaging lab</button><button data-camera="ward">Bedside</button><button data-camera="orbit">Dashboard</button></div></div>
  </section>
  <section class="detail" aria-label="Current step">
@@ -94,7 +96,11 @@ function update(s,a){
     case 'jump': return Number.isFinite(a.step)?move(Math.round(a.step)):s;
     case 'next': return move(s.step+1);
     case 'back': return move(s.step-1);
-    case 'advance': return s.playing?{...move(s.step+1),playing:s.step<3}:s;
+    case 'advance':
+      if(!s.playing)return s;
+      // With loop on, the last step wraps back to acquisition and playback never stops.
+      if(a.loop&&s.step===4)return {...initial(),caseKey:s.caseKey,camera:s.camera,opacity:s.opacity,playing:true};
+      return {...move(s.step+1),playing:Boolean(a.loop)||s.step<3};
     case 'play': return s.step===4?{...initial(),caseKey:s.caseKey,camera:s.camera,playing:true}:{...s,playing:true};
     case 'pause': return {...s,playing:false};
     case 'replay': return {...initial(),caseKey:s.caseKey,camera:s.camera,playing:true};
@@ -104,7 +110,7 @@ function update(s,a){
     default:return s;
   }
 }
-if(typeof module!=='undefined' && module.exports) module.exports={initial,update,visibleScene,CASES};
+if(typeof module!=='undefined' && module.exports) module.exports={initial,update,visibleScene,CASES,STAGES};
 
 // Orthographic software renderer. All geometry uses XYZ world coordinates;
 // each frame is projected from the active camera and depth-sorted.
@@ -116,7 +122,7 @@ function seedRandom(seed){
 function frameRenderer(canvas,yaw,tilt){
   const ctx=canvas.getContext('2d');
   if(!ctx)return null;
-  const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(window.devicePixelRatio||1,1.75);
+  const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(window.devicePixelRatio||1,Number(canvas.dataset&&canvas.dataset.dpr)||1.75);
   if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){
     canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
   }
@@ -142,8 +148,46 @@ function frameRenderer(canvas,yaw,tilt){
     },bias);
   }
   function line(points,color,width=1,bias=0){path(points,null,color,width,false,bias);}
+  // Batched primitives: many shapes, one sort entry and one fill/stroke call.
+  // Used where order inside the group cannot matter (translucent point volumes,
+  // floor grids, tick rings, front faces of a convex mesh).
+  function groupDepth(polys,bias){
+    let sum=0,n=0;
+    for(const ps of polys)for(const q of ps){sum+=q[2];n++;}
+    return (n?sum/n:0)+bias;
+  }
+  function lines(polys,color,width=1,bias=0){
+    if(!polys.length)return;
+    const projected=polys.map(ps=>ps.map(project));
+    paint.push([groupDepth(projected,bias),()=>{
+      ctx.beginPath();
+      for(const ps of projected){ctx.moveTo(ps[0][0],ps[0][1]);for(let i=1;i<ps.length;i++)ctx.lineTo(ps[i][0],ps[i][1]);}
+      ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
+    }]);
+  }
+  function fills(polys,fill,stroke,width=1,bias=0){
+    if(!polys.length)return;
+    const projected=polys.map(ps=>ps.map(project));
+    paint.push([groupDepth(projected,bias),()=>{
+      ctx.beginPath();
+      for(const ps of projected){ctx.moveTo(ps[0][0],ps[0][1]);for(let i=1;i<ps.length;i++)ctx.lineTo(ps[i][0],ps[i][1]);ctx.closePath();}
+      if(fill){ctx.fillStyle=fill;ctx.fill();}
+      if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}
+    }]);
+  }
+  function dots(points,r,color,bias=0){
+    if(!points.length)return;
+    const projected=points.map(project),px=Math.max(.7,r*scale);
+    paint.push([groupDepth([projected],bias),()=>{
+      ctx.fillStyle=color;
+      for(const [x,y] of projected)ctx.fillRect(x-px,y-px,px*2,px*2);
+    }]);
+  }
   function dot(pos,r,color){
-    enqueue([pos],([[x,y]])=>{ctx.beginPath();ctx.arc(x,y,Math.max(.7,r*scale),0,TAU);ctx.fillStyle=color;ctx.fill();});
+    const px=Math.max(.7,r*scale);
+    // Sub-2px dots are squares: identical at this size and several times cheaper than arc().
+    enqueue([pos],px<2?([[x,y]])=>{ctx.fillStyle=color;ctx.fillRect(x-px,y-px,px*2,px*2);}
+      :([[x,y]])=>{ctx.beginPath();ctx.arc(x,y,px,0,TAU);ctx.fillStyle=color;ctx.fill();});
   }
   function ring(x,y,z,rx,rz,color,width=1){
     const p=Array.from({length:65},(_,i)=>[x+rx*Math.cos(TAU*i/64),y,z+rz*Math.sin(TAU*i/64)]);
@@ -151,13 +195,13 @@ function frameRenderer(canvas,yaw,tilt){
   }
   function disc(x,y,z,r,height,top,side){
     const baseLayer=y<.4?-10+y:0;
-    const surface=[];
+    const surface=[],sides=[];
     for(let i=0;i<48;i++){
       const a=TAU*i/48,b=TAU*(i+1)/48;
       const p=[x+r*Math.cos(a),y,z+r*Math.sin(a)],q=[x+r*Math.cos(b),y,z+r*Math.sin(b)];
-      surface.push(p);
-      path([p,q,[q[0],y-height,q[2]],[p[0],y-height,p[2]]],side,null,1,true,baseLayer);
+      surface.push(p);sides.push([p,q,[q[0],y-height,q[2]],[p[0],y-height,p[2]]]);
     }
+    fills(sides,side,side,.6,baseLayer);
     path(surface,top,null,1,true,baseLayer+.01);
   }
   function box(x,y,z,dx,dy,dz,col){
@@ -168,17 +212,29 @@ function frameRenderer(canvas,yaw,tilt){
     face(v(-1,-1,-1),v(1,-1,-1),v(1,1,-1),v(-1,1,-1),col[1]);
     for(const i of [-1,1])face(v(i,-1,-1),v(i,-1,1),v(i,1,1),v(i,1,-1),col[2]);
   }
-  function ellipsoid(x,y,z,rx,ry,rz,base){
+  function ellipsoid(x,y,z,rx,ry,rz,base,bias=0){
     // Shaded mesh with the light above the camera and to its left.
+    // Front faces of a convex mesh never overlap, so faces are grouped into a few
+    // shading levels and drawn as one entry at the mesh's depth.
     const v=(a,b)=>[x+rx*Math.cos(b)*Math.cos(a),y+ry*Math.sin(b),z+rz*Math.cos(b)*Math.sin(a)];
+    const buckets=new Map();
     for(let j=0;j<9;j++)for(let i=0;i<18;i++){
       const a=TAU*i/18,b=-Math.PI/2+j*Math.PI/9,am=a+TAU/36,bm=b+Math.PI/18;
       const nx=Math.cos(am)*Math.cos(bm),ny=Math.sin(bm),nz=Math.sin(am)*Math.cos(bm);
       if(nx*sy*ct+ny*st+nz*cy*ct<-.15)continue;
-      const light=.65+.33*Math.max(-.5,-.44*nx+.73*ny+.52*nz);
-      const color='rgb('+base.map(c=>Math.round(c*light)).join(',')+')';
-      path([v(a,b),v(a+TAU/18,b),v(a+TAU/18,b+Math.PI/9),v(a,b+Math.PI/9)],color,color,.45);
+      const light=Math.round((.65+.33*Math.max(-.5,-.44*nx+.73*ny+.52*nz))*14)/14;
+      if(!buckets.has(light))buckets.set(light,[]);
+      buckets.get(light).push([v(a,b),v(a+TAU/18,b),v(a+TAU/18,b+Math.PI/9),v(a,b+Math.PI/9)].map(project));
     }
+    const order=[...buckets.keys()].sort((m,n)=>m-n);
+    paint.push([project([x,y,z])[2]+bias,()=>{
+      for(const light of order){
+        const color='rgb('+base.map(c=>Math.round(c*light)).join(',')+')';
+        ctx.beginPath();
+        for(const ps of buckets.get(light)){ctx.moveTo(ps[0][0],ps[0][1]);for(let i=1;i<4;i++)ctx.lineTo(ps[i][0],ps[i][1]);ctx.closePath();}
+        ctx.fillStyle=color;ctx.fill();ctx.strokeStyle=color;ctx.lineWidth=.45;ctx.stroke();
+      }
+    }]);
   }
   function label(pos,txt,color='#c5fff0',size=11){
     enqueue([pos],([[x,y]])=>{ctx.font='600 '+size+'px monospace';ctx.fillStyle=color;ctx.textAlign='center';ctx.fillText(txt,x,y);},.08);
@@ -190,13 +246,12 @@ function frameRenderer(canvas,yaw,tilt){
       ctx.save();ctx.transform((b[0]-a[0])/texture.width,(b[1]-a[1])/texture.width,
         (c[0]-a[0])/texture.height,(c[1]-a[1])/texture.height,a[0],a[1]);
       ctx.drawImage(texture,0,0);ctx.restore();
-    });
+    },.06); // drawn just after its own bezel at every camera angle
   }
   function floor(accent){
-    for(let i=-8;i<=8;i++){
-      line([[i,-.21,-7],[i,-.21,7]],accent,.6,-20);
-      line([[-8,-.21,i],[8,-.21,i]],accent,.6,-20);
-    }
+    const grid=[];
+    for(let i=-8;i<=8;i++){grid.push([[i,-.21,-7],[i,-.21,7]]);grid.push([[-8,-.21,i],[8,-.21,i]]);}
+    lines(grid,accent,.6,-1e6);
   }
   function flush(bg,glow){
     ctx.clearRect(0,0,w,h);
@@ -205,7 +260,7 @@ function frameRenderer(canvas,yaw,tilt){
     ctx.lineJoin='round';ctx.lineCap='round';
     paint.sort((a,b)=>a[0]-b[0]).forEach(item=>item[1]());
   }
-  return {path,line,dot,ring,disc,box,ellipsoid,label,panel,project,flush,floor,hits};
+  return {path,line,lines,fills,dot,dots,ring,disc,box,ellipsoid,label,panel,project,flush,floor,hits};
 }
 
 const textures=new Map();
@@ -256,50 +311,80 @@ function scanTexture(key,processed=false,mask=0){
   textures.set(cacheKey,c);return c;
 }
 
+// Small always-on motion helpers: particles drifting upward and a bead travelling along a polyline.
+function motes(r,t,color,n=26,seed=7){
+  const rng=seedRandom(seed),pts=[];
+  for(let i=0;i<n;i++){
+    const x=(rng()-.5)*7.4,z=(rng()-.5)*4.6,speed=.18+rng()*.32,off=rng()*4.4;
+    pts.push([x+.12*Math.sin(t*.7+i),.25+((off+t*speed)%4.4),z]);
+  }
+  r.dots(pts,.024,color,-5);
+}
+function pulse(r,pts,u,color,size=.05){
+  const seg=[];let total=0;
+  for(let i=1;i<pts.length;i++){const d=Math.hypot(...pts[i].map((v,k)=>v-pts[i-1][k]));seg.push(d);total+=d;}
+  let left=((u%1)+1)%1*total;
+  for(let i=0;i<seg.length;i++){
+    if(left<=seg[i]||i===seg.length-1){
+      const f=seg[i]?Math.min(1,left/seg[i]):0;
+      r.dot(pts[i].map((v,k)=>v+(pts[i+1][k]-v)*f),size,color);return;
+    }
+    left-=seg[i];
+  }
+}
 function lungVolume(r,phase){
+  const breathe=1+.04*Math.sin((phase||0)*1.5);
   const pos=(d,t,a)=>{
-    const radius=Math.pow(Math.max(0,Math.sin(Math.PI*Math.pow(t,.55))),.55)*(1.13-.15*t);
+    const radius=breathe*Math.pow(Math.max(0,Math.sin(Math.PI*Math.pow(t,.55))),.55)*(1.13-.15*t);
     const inner=Math.max(0,-d*Math.cos(a));
     const notch=(d===1?.20:.08)*inner*Math.exp(-Math.pow((t-.47)/.19,2));
     return [d*(.64+.15*(1-t)-.11*t)+.77*radius*Math.cos(a)+d*notch,
       .72+3.52*t+(.22*inner+.13*Math.sin(a))*(1-t),.74*radius*Math.sin(a)-.05];
   };
   for(const d of [-1,1]){
+    const rings=[],points=[],meridians=[],bronchi=[];
     for(let j=1;j<30;j++){
-      const t=j/30,points=Array.from({length:45},(_,i)=>pos(d,t,i*TAU/44));
-      r.line(points,'rgba(111,246,222,'+(.20+.18*Math.sin(t*Math.PI))+')',.9);
-      for(let i=0;i<38;i+=2)r.dot(pos(d,t,(i+j*.4)*TAU/38),.012,'#9effe3');
+      const t=j/30;
+      rings.push(Array.from({length:45},(_,i)=>pos(d,t,i*TAU/44)));
+      for(let i=0;i<38;i+=2)points.push(pos(d,t,(i+j*.4)*TAU/38));
     }
-    for(let i=0;i<14;i++)r.line(Array.from({length:25},(_,j)=>pos(d,j/24,i*TAU/14)),'#70dac553',.85);
+    for(let i=0;i<14;i++)meridians.push(Array.from({length:25},(_,j)=>pos(d,j/24,i*TAU/14)));
     for(let i=0;i<7;i++){
       const y=2.75-i*.23;
-      r.line([[d*.14,3.45,0],[d*.56,2.76,.12],[d*.65,y,.19],[d*(.96+i*.018),y-.25,.24]],'#c0ffecb0',1.6);
+      bronchi.push([[d*.14,3.45,0],[d*.56,2.76,.12],[d*.65,y,.19],[d*(.96+i*.018),y-.25,.24]]);
     }
+    r.lines(rings,'rgba(111,246,222,.32)',.9);
+    r.lines(meridians,'#70dac553',.85);
+    r.dots(points,.012,'#9effe3',.01);
+    r.lines(bronchi,'#c0ffecb0',1.6,.02);
   }
-  for(let i=0;i<9;i++)r.ring(0,3.5+i*.105,-.03,.13,.13,'#c6fff5a8',1.6);
+  r.lines(Array.from({length:9},(_,i)=>Array.from({length:33},(_,k)=>[.13*Math.cos(TAU*k/32),3.5+i*.105,-.03+.13*Math.sin(TAU*k/32)])),'#c6fff5a8',1.6);
   r.line([[0,4.35,0],[0,3.45,0],[-.60,2.78,0]],'#b3f9e6',1.5);
   r.line([[0,3.45,0],[.60,2.78,0]],'#b3f9e6',1.5);
 }
-function cellVolume(r){
+function cellVolume(r,time=0){
   r.ellipsoid(0,2.32,0,1.28,1.02,1.12,[191,156,205]);
   for(const [x,y,z] of [[-.44,2.36,.73],[.04,2.65,.88],[.48,2.23,.78]])r.ellipsoid(x,y,z,.39,.38,.32,[111,75,144]);
-  const rng=seedRandom(49);
+  const rng=seedRandom(49),granules=[];
   for(let i=0;i<78;i++){
-    const a=rng()*TAU,t=rng()*Math.PI;
-    r.dot([1.29*Math.sin(t)*Math.cos(a),2.32+1.03*Math.cos(t),1.13*Math.sin(t)*Math.sin(a)],.025,'#e5cce5');
+    const a=rng()*TAU+time*.35,t=rng()*Math.PI;
+    granules.push([1.29*Math.sin(t)*Math.cos(a),2.32+1.03*Math.cos(t),1.13*Math.sin(t)*Math.sin(a)]);
   }
+  r.dots(granules,.025,'#e5cce5',.6);
   for(const [x,y,z] of [[-1.65,1.25,.1],[1.62,2.92,-.5],[.95,1.06,.95]])r.ellipsoid(x,y,z,.39,.12,.32,[200,130,153]);
 }
-function brainVolume(r){
+function brainVolume(r,time=0){
   for(const d of [-1,1]){
     r.ellipsoid(d*.55,2.35,0,.70,1.00,.99,[174,180,203]);
+    const gyri=[];
     for(let j=0;j<12;j++){
       const t=(j+.5)/12*Math.PI,y=2.35+Math.cos(t)*1.02,rad=Math.sin(t);
-      r.line(Array.from({length:54},(_,i)=>{
+      gyri.push(Array.from({length:54},(_,i)=>{
         const a=TAU*i/53;
-        return [d*.55+.705*rad*Math.cos(a),y+.06*Math.sin(6*a+j),rad*Math.sin(a)];
-      }),'#656b8eb0',1.3);
+        return [d*.55+.705*rad*Math.cos(a),y+.06*Math.sin(6*a+j+time*1.6),rad*Math.sin(a)];
+      }));
     }
+    r.lines(gyri,'#656b8eb0',1.3,.02);
   }
 }
 
@@ -312,31 +397,36 @@ function lab(r,s,t){
   r.disc(0,.12,0,2.54,.28,'#25454f','#152a36');
   r.disc(0,.20,0,2.25,.08,'#173842','#395963');
   for(const radius of [1.63,1.87,2.17,2.48])r.ring(0,.23,0,radius,radius,'#78ecdd',radius===2.17?2.4:.95);
-  for(let i=0;i<60;i++){
-    const a=i*TAU/60,inner=i%5===0?2.25:2.35;
-    r.line([[Math.cos(a)*inner,.24,Math.sin(a)*inner],[Math.cos(a)*2.43,.24,Math.sin(a)*2.43]],'#8df7df',1);
-  }
-  if(s.caseKey==='tb')lungVolume(r,t);else if(s.caseKey==='wbc')cellVolume(r);else brainVolume(r);
+  r.lines(Array.from({length:60},(_,i)=>{
+    const a=i*TAU/60+t*.14,inner=i%5===0?2.25:2.35;
+    return [[Math.cos(a)*inner,.24,Math.sin(a)*inner],[Math.cos(a)*2.43,.24,Math.sin(a)*2.43]];
+  }),'#8df7df',1);
+  motes(r,t,'#9dfbe4b0');
+  if(s.caseKey==='tb')lungVolume(r,t);else if(s.caseKey==='wbc')cellVolume(r,t);else brainVolume(r,t);
   if(s.step<2){
     const y=.9+3*(.5+.5*Math.sin(t*.95-.14));
     r.path([[-1.65,y,-1],[1.65,y,-1],[1.65,y,1],[-1.65,y,1]],'#74fbdb1c','#8cffdf9c',1.1);
   }else{
     for(let i=0;i<CASES[s.caseKey].branches.length;i++){
       const x=-.65+i*.62;
-      r.line([[x,3.35,-.8],[x,3.8,-1.1],[1.7,3.8,-1.1]],'#8ef7df',1.7);
+      const branch=[[x,3.35,-.8],[x,3.8,-1.1],[1.7,3.8,-1.1]];
+      r.line(branch,'#8ef7df',1.7);
+      pulse(r,branch,t*.55+i*.33,'#f2fffa',.06);
     }
   }
   monitor(r,s,-3.05,2.48,-.9,1.48,1.48);
   r.label([-3.04,3.48,-.87],s.step===0?'SOURCE IMAGE':'MODEL INPUT','#a4d6cf',10);
   r.box(-3.05,.79,-.9,.08,1.7,.09,['#537f80','#254552','#416371']);
   r.line([[1.05,2.4,.3],[1.92,2.94,.3],[3.32,2.94,.3]],'#8af5d897',1.1);
-  r.dot([1.05,2.4,.3],.045,'#d3fff1');
+  r.dot([1.05,2.4,.3],.045+.02*Math.sin(t*3),'#d3fff1');
+  pulse(r,[[1.05,2.4,.3],[1.92,2.94,.3],[3.32,2.94,.3]],t*.4,'#eafff6',.045);
   const label=s.step>=3&&!s.original?CASES[s.caseKey].output.toUpperCase():['SCAN PLANE','INPUT GRID','FEATURE MAP'][Math.min(s.step,2)];
   r.label([2.67,3.08,.3],label,'#bcf8e2',10);
 }
 
 function ward(r,s,t){
   r.floor('#ac89ca29');
+  motes(r,t,'#e2c9ffa0',20,11);
   r.disc(0,.08,0,3.82,.20,'#363049','#25223a');
   r.ring(0,.10,0,3.64,3.64,'#a28db8',1);
   // Wheeled examination bed with pillow, patient, blanket, rails and caster frame.
@@ -346,10 +436,11 @@ function ward(r,s,t){
   }
   r.box(0,.95,0,4.1,.22,1.72,['#e0dee9','#aab4c6','#8692aa']);
   r.box(0,1.13,0,4.04,.19,1.66,['#d6d1e7','#c4bed7','#a397b6']);
-  r.ellipsoid(-1.43,1.31,0,.43,.26,.6,[241,234,241]);
-  r.ellipsoid(-1.39,1.54,0,.31,.33,.30,[204,158,145]);
-  r.ellipsoid(-1.58,1.59,-.02,.21,.27,.28,[85,63,78]);
-  r.ellipsoid(.29,1.37,.02,1.35,.32,.65,[145,127,177]);
+  // Patient parts rest on the mattress: bias them past the bed faces.
+  r.ellipsoid(-1.43,1.31,0,.43,.26,.6,[241,234,241],1);
+  r.ellipsoid(-1.39,1.54,0,.31,.33,.30,[204,158,145],1.1);
+  r.ellipsoid(-1.58,1.59,-.02,.21,.27,.28,[85,63,78],1.15);
+  r.ellipsoid(.29,1.37,.02,1.35,.32,.65,[145,127,177],1);
   for(const z of [-.8,.8])r.line([[-.81,1.02,z],[-.81,1.43,z],[.96,1.43,z],[.96,1.02,z]],'#d1c8df',2.2);
   // Clinician in a coat, with arms pointing to the review screen.
   const x=1.64,z=-1.13;
@@ -370,12 +461,15 @@ function ward(r,s,t){
   // Companion robot from the bedside reference.
   r.ellipsoid(-2.62,.62,1.0,.3,.46,.27,[219,211,231]);r.ellipsoid(-2.62,1.23,1,.39,.29,.31,[223,221,233]);
   r.ellipsoid(-2.60,1.22,1.24,.28,.18,.10,[59,55,83]);
-  for(const dx of [-.096,.096])r.dot([-2.61+dx,1.25,1.335],.04,'#b7fbeb');
+  const blink=Math.sin(t*1.3)>.96?.012:.04;
+  for(const dx of [-.096,.096])r.dot([-2.61+dx,1.25,1.335],blink,'#b7fbeb');
   const mx=-.62,mz=-2.48;
   monitor(r,s,mx,2.95,mz,1.69,1.58);
   r.label([mx,4.03,mz],'REVIEW DISPLAY','#e2cdef',10);
   r.label([mx,1.9,mz+.02],s.step>=3&&!s.original?CASES[s.caseKey].output.toUpperCase():'SOURCE IMAGE','#f1dfff',11);
-  if(s.step<4)r.ring(-2.62,.13,1,.52+.04*Math.sin(t*2),.52,'#c8a3ef',1.8);
+  r.ring(-2.62,.13,1,.52+.04*Math.sin(t*2),.52+.04*Math.sin(t*2),'#c8a3ef',1.8);
+  r.ring(0,.11,0,3.3+.12*Math.sin(t*.8),3.3+.12*Math.sin(t*.8),'#c8a3ef66',1);
+  pulse(r,[[mx,2.16,mz+.05],[.4,2.4,-1.8],[x-.94,2.39,z+.19]],t*.35,'#f4e6ff',.05);
 }
 
 const DASH_COLORS=['#65c5bd','#7fa5dd','#a19bcf','#e89375','#d4c684'];
@@ -383,9 +477,14 @@ function dashboard(r,s,t){
   r.floor('#57a5b229');
   r.disc(0,.24,0,3.47,.36,'#324955','#162b38');
   r.ring(0,.26,0,3.35,3.35,'#b9ddd9',1);
+  motes(r,t,'#c9f3ecaa',18,23);
+  r.lines(Array.from({length:48},(_,i)=>{
+    const a=i*TAU/48-t*.1,o=i%4?3.62:3.72;
+    return [[Math.cos(a)*3.55,.27,Math.sin(a)*3.55],[Math.cos(a)*o,.27,Math.sin(a)*o]];
+  }),'#9fd6cf',1);
   function pt(a,rad,y){return [Math.cos(a)*rad,y,Math.sin(a)*rad];}
   for(let i=0;i<5;i++){
-    const active=i===s.step,top=active?.81:.52,from=-1.85+i*TAU/5+.028,to=from+TAU/5-.06;
+    const active=i===s.step,top=active?.81+.05*Math.sin(t*2.2):.52,from=-1.85+i*TAU/5+.028,to=from+TAU/5-.06;
     const upper=[],inner=[];
     for(let j=0;j<=20;j++){
       const a=blend(from,to,j/20);
@@ -428,110 +527,18 @@ function dashboard(r,s,t){
   }
 }
 
-const $=id=>document.getElementById(id);
-const canvas=$('scene');
-const scenes={
+// One player per walkthrough. The standalone page mounts a full player on `document`;
+// the portfolio mounts three compact players, one per case, that all run at once.
+// Motion (camera drift, particles, pulses) never stops while a player is on screen.
+// Step playback autoplays and loops; Pause only freezes the step sequence.
+const HC_SCENES={
   lab:{name:'Imaging lab',number:'01',yaw:.27,tilt:.25,background:'#091b27',glow:'#22444a',draw:lab},
   ward:{name:'Bedside review',number:'02',yaw:-.22,tilt:.29,background:'#241c38',glow:'#584864',draw:ward},
   orbit:{name:'Decision dashboard',number:'03',yaw:.14,tilt:.63,background:'#122334',glow:'#34545b',draw:dashboard}
 };
-const keyFromUrl=new URLSearchParams(location.search).get('case')||location.hash.slice(1);
-let state=update(initial(),{kind:'case',key:keyFromUrl});
-let angle=0,elevation=0,drag=null,hitAreas=[],frameId=0,elapsed=0,lastTime=null,phase=0;
-let inView=true, reveal=1;
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const hasContext=Boolean(canvas.getContext('2d'));
-let flat=!hasContext||(typeof innerWidth==='number'&&innerWidth<=660);
-const stepTime=4400;
-function render(){
-  const model=CASES[state.caseKey],camera=visibleScene(state),info=scenes[camera];
-  $('case').value=state.caseKey;
-  $('sceneTag').textContent='SCENE '+info.number+' / 03';
-  $('sceneName').textContent=info.name;
-  $('stepCounter').textContent='STEP '+String(state.step+1).padStart(2,'0')+' / 05';
-  $('caseTag').textContent=model.modality;
-  $('stepTitle').textContent=state.reviewed?'Review complete':model.steps[state.step][0];
-  $('explanation').textContent=state.reviewed?'You have followed this case from acquisition through review. Replay the sequence or explore another case.':model.steps[state.step][1];
-  $('modelName').textContent=model.model;
-  $('modelLabel').textContent=model.doi?'Published model':'Educational example';
-  $('paper').hidden=!model.doi;
-  if(model.doi)$('paper').href='https://doi.org/'+model.doi;else $('paper').removeAttribute('href');
-  $('toggleInput').hidden=state.step<3;
-  $('toggleInput').textContent=state.original?'Show output':'Show source';
-  $('review').hidden=state.step!==4||state.reviewed;
-  $('opacityLabel').hidden=state.caseKey!=='mri'||state.step<3||state.original;
-  $('opacity').value=state.opacity;$('percent').textContent=state.opacity+'%';
-  $('play').textContent=state.playing?'Ⅱ Pause':state.step===4?'↺ Replay':'▶ Play';
-  $('back').disabled=state.step===0;$('next').disabled=state.step===4;
-  for(const b of $('steps').children){
-    if(Number(b.dataset.step)===state.step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
-  }
-  for(const b of $('cameras').children)b.setAttribute('aria-pressed',String(b.dataset.camera===state.camera));
-  $('viewHint').textContent=flat?'Source / output view':camera==='orbit'?'Drag to orbit · Select a ring segment':'Drag to orbit';
-  canvas.hidden=flat;$('fallback').hidden=!flat;$('flat').disabled=!hasContext;
-  $('resetView').disabled=flat;$('flat').setAttribute('aria-pressed',String(flat));
-  $('flat').textContent=flat?'3D view':'2D view';
-  if(flat){
-    $('flatScan').hidden=!hasContext;
-    if(hasContext)$('flatScan').src=scanTexture(state.caseKey,state.step>0&&!state.original,state.step>=3&&!state.original?state.opacity:0).toDataURL();
-    const description=state.step===2?model.branches.join(' + '):state.step>=3&&!state.original?model.output:model.modality;
-    $('flatCaption').textContent=description;
-  }
-  draw();
-}
-function draw(){
-  if(flat || !inView || document.hidden)return;
-  const scene=scenes[visibleScene(state)];
-  const r=frameRenderer(canvas,scene.yaw+angle,Math.max(.09,Math.min(1.1,scene.tilt+elevation)));
-  if(!r)return;
-  scene.draw(r,{...state,reveal},phase);
-  r.flush(scene.background,scene.glow);hitAreas=r.hits;
-}
-function act(action){
-  const before=state, previousScene=visibleScene(state);
-  state=update(state,action);
-  if(before.step!==state.step || ['case','replay'].includes(action.kind) || (action.kind==='play'&&before.step===4)){
-    elapsed=0;phase=0;
-    reveal=action.kind==='advance'&&state.step===3&&!reduced.matches?0:1;
-  }
-  if(visibleScene(state)!==previousScene||action.kind==='case'){angle=0;elevation=0;}
-  render();schedule();
-}
-function tick(now){
-  frameId=0;
-  if(!state.playing||!inView||document.hidden){lastTime=null;return;}
-  const dt=lastTime===null?0:Math.min(200,now-lastTime);
-  lastTime=now;elapsed+=dt;
-  if(!reduced.matches){phase+=dt/1000;reveal=Math.min(1,reveal+dt/1100);}
-  if(elapsed>=stepTime)act({kind:'advance'});else if(!reduced.matches)draw();
-  schedule();
-}
-function schedule(){
-  if(!state.playing||!inView||document.hidden){
-    cancelAnimationFrame(frameId);frameId=0;lastTime=null;return;
-  }
-  if(!frameId)frameId=requestAnimationFrame(tick);
-}
-for(const [i,name] of STAGES.entries()){
- const b=document.createElement('button');
- b.dataset.step=i;
- const number=document.createElement('span');number.className='num';number.textContent=i+1;number.setAttribute('aria-hidden','true');
- b.append(number,document.createTextNode(name));b.addEventListener('click',()=>act({kind:'jump',step:i}));$('steps').append(b);
-}
-for(const b of $('cameras').children)b.onclick=()=>act({kind:'scene',key:b.dataset.camera});
-$('case').onchange=e=>act({kind:'case',key:e.target.value});
-$('play').onclick=()=>act({kind:state.playing?'pause':'play'});
-for(const k of ['next','back','review','replay'])$(k).onclick=()=>act({kind:k});
-$('toggleInput').onclick=()=>act({kind:'input'});
-$('opacity').oninput=e=>act({kind:'overlay',value:Number(e.target.value)});
-$('flat').onclick=()=>{flat=!flat;render();};
-$('resetView').onclick=()=>{angle=elevation=0;draw();};
-canvas.onkeydown=e=>{
- const shifts={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]};
- if(!shifts[e.key])return;e.preventDefault();
- angle+=shifts[e.key][0];elevation=Math.max(-.5,Math.min(.8,elevation+shifts[e.key][1]));draw();
-};
-function inside(x,y,poly){
+const HC_STEP_TIME=4400;
+
+function hcInside(x,y,poly){
   let result=false;
   for(let i=0,j=poly.length-1;i<poly.length;j=i++){
     const [a,b]=poly[i],[c,d]=poly[j];
@@ -539,31 +546,201 @@ function inside(x,y,poly){
   }
   return result;
 }
-canvas.onpointerdown=e=>{
- if(!e.isPrimary || e.button!==0)return;
- drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw:angle,pitch:elevation,moved:false};
- canvas.setPointerCapture(e.pointerId);
-};
-canvas.onpointermove=e=>{
- if(!drag||drag.id!==e.pointerId)return;
- const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
- if(Math.abs(dx)+Math.abs(dy)>5)drag.moved=true;
- if(drag.moved){angle=drag.yaw-dx*.008;elevation=Math.max(-.5,Math.min(.8,drag.pitch+dy*.004));draw();}
-};
-canvas.onpointerup=e=>{
- if(!drag||drag.id!==e.pointerId)return;
- if(!drag.moved && visibleScene(state)==='orbit'){
-   const rect=canvas.getBoundingClientRect();
-   const hit=hitAreas.find(a=>inside(e.clientX-rect.left,e.clientY-rect.top,a.polygon));
-   if(hit)act({kind:'jump',step:hit.step});
- }
- drag=null;
-};
-canvas.onpointercancel=canvas.onlostpointercapture=()=>{drag=null;};
-document.addEventListener('visibilitychange',()=>{schedule();if(!document.hidden)draw();});
-new ResizeObserver(draw).observe($('frame'));
-new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;draw();schedule();}).observe($('frame'));
-render();
+
+function createPlayer(root,options={}){
+  const opt={caseKey:'tb',autoplay:true,loop:true,compact:false,fps:60,...options};
+  const q=name=>root.querySelector('[data-hc="'+name+'"]')||(root===document?document.getElementById(name):null);
+  const set=(name,fn)=>{const el=q(name);if(el)fn(el);};
+  const canvas=q('scene');
+  const hasContext=Boolean(canvas&&canvas.getContext('2d'));
+  const api={};
+  let state=update(initial(),{kind:'case',key:opt.caseKey});
+  let angle=0,elevation=0,drift=0,drag=null,hitAreas=[],frameId=0,elapsed=0,lastTime=null,lastDraw=-1e9,phase=0;
+  let inView=true,reveal=1,flat=!hasContext,frames=0;
+
+  function caption(model){
+    if(state.reviewed)return ['Review complete','You have followed this case from acquisition through review. Replay the sequence or explore another case.'];
+    return model.steps[state.step];
+  }
+  function render(){
+    const model=CASES[state.caseKey],camera=visibleScene(state),info=HC_SCENES[camera];
+    const [title,text]=caption(model);
+    set('case',el=>{el.value=state.caseKey;});
+    set('sceneTag',el=>{el.textContent='SCENE '+info.number+' / 03';});
+    set('sceneName',el=>{el.textContent=info.name;});
+    set('stepCounter',el=>{el.textContent='STEP '+String(state.step+1).padStart(2,'0')+' / 05';});
+    set('stageName',el=>{el.textContent=STAGES[state.step];});
+    set('caseTag',el=>{el.textContent=model.modality;});
+    set('stepTitle',el=>{el.textContent=title;});
+    set('explanation',el=>{el.textContent=text;});
+    set('modelName',el=>{el.textContent=model.model;});
+    set('modelLabel',el=>{el.textContent=model.doi?'Published model':'Educational example';});
+    set('paper',el=>{el.hidden=!model.doi;if(model.doi)el.href='https://doi.org/'+model.doi;else el.removeAttribute('href');});
+    set('toggleInput',el=>{el.hidden=state.step<3;el.textContent=state.original?'Show output':'Show source';});
+    set('review',el=>{el.hidden=state.step!==4||state.reviewed;});
+    set('opacityLabel',el=>{el.hidden=state.caseKey!=='mri'||state.step<3||state.original;});
+    set('opacity',el=>{el.value=state.opacity;});
+    set('percent',el=>{el.textContent=state.opacity+'%';});
+    set('play',el=>{el.textContent=state.playing?'Ⅱ Pause':'▶ Play';el.setAttribute('aria-pressed',String(state.playing));});
+    set('back',el=>{el.disabled=state.step===0;});
+    set('next',el=>{el.disabled=state.step===4;});
+    set('steps',el=>{
+      for(const b of el.children){
+        if(Number(b.dataset.step)===state.step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+      }
+    });
+    set('cameras',el=>{for(const b of el.children)b.setAttribute('aria-pressed',String(b.dataset.camera===state.camera));});
+    set('viewHint',el=>{el.textContent=flat?'Source / output view':camera==='orbit'?'Drag to orbit · Select a ring segment':'Drag to orbit';});
+    if(canvas)canvas.hidden=flat;
+    set('fallback',el=>{el.hidden=!flat;});
+    set('flat',el=>{el.disabled=!hasContext;el.setAttribute('aria-pressed',String(flat));el.textContent=flat?'3D view':'2D view';});
+    set('resetView',el=>{el.disabled=flat;});
+    if(flat){
+      set('flatScan',el=>{
+        el.hidden=!hasContext;
+        if(hasContext)el.src=scanTexture(state.caseKey,state.step>0&&!state.original,state.step>=3&&!state.original?state.opacity:0).toDataURL();
+      });
+      const description=state.step===2?model.branches.join(' + '):state.step>=3&&!state.original?model.output:model.modality;
+      set('flatCaption',el=>{el.textContent=description;});
+    }
+    progress();
+    draw();
+  }
+  function progress(){
+    set('progress',el=>{el.style.width=((state.step+Math.min(1,elapsed/HC_STEP_TIME))/5*100).toFixed(2)+'%';});
+  }
+  function draw(){
+    if(flat||!canvas||!inView||document.hidden)return;
+    const scene=HC_SCENES[visibleScene(state)];
+    // Gentle automatic camera drift on top of any user orbit.
+    const yaw=scene.yaw+angle+.34*Math.sin(drift*.32);
+    const tilt=Math.max(.09,Math.min(1.1,scene.tilt+elevation+.05*Math.sin(drift*.41)));
+    const r=frameRenderer(canvas,yaw,tilt);
+    if(!r)return;
+    scene.draw(r,{...state,reveal},phase);
+    r.flush(scene.background,scene.glow);hitAreas=r.hits;frames++;
+  }
+  function act(action){
+    const before=state,previousScene=visibleScene(state);
+    state=update(state,action);
+    if(before.step!==state.step||['case','replay'].includes(action.kind)||(action.kind==='play'&&before.step===4)){
+      elapsed=0;
+      reveal=action.kind==='advance'&&state.step===3?0:1;
+    }
+    if(visibleScene(state)!==previousScene||action.kind==='case'){angle=0;elevation=0;}
+    render();schedule();
+  }
+  function tick(now){
+    frameId=0;
+    if(!inView||document.hidden){lastTime=null;return;}
+    const dt=lastTime===null?0:Math.min(200,now-lastTime);
+    lastTime=now;
+    phase+=dt/1000;reveal=Math.min(1,reveal+dt/1100);
+    if(!drag)drift+=dt/1000;
+    if(state.playing){
+      elapsed+=dt;
+      if(elapsed>=HC_STEP_TIME){act({kind:'advance',loop:opt.loop});return;}
+    }
+    if(now-lastDraw>=1000/opt.fps-2){
+      if(lastDraw>0)adapt(now-lastDraw);
+      lastDraw=now;progress();draw();
+    }
+    schedule();
+  }
+  // Adaptive resolution: if this scene keeps drawing below ~20 fps, lower its pixel
+  // ratio in steps down to 1 so slow devices keep smooth motion instead of stuttering.
+  let slowSum=0,slowCount=0;
+  function adapt(interval){
+    if(!canvas||!canvas.dataset)return;
+    slowSum+=interval;slowCount++;
+    if(slowCount<45)return;
+    const avg=slowSum/slowCount;slowSum=slowCount=0;
+    const cap=Number(canvas.dataset.dpr)||Math.min(window.devicePixelRatio||1,1.75);
+    if(avg>50&&cap>1)canvas.dataset.dpr=String(Math.max(1,cap-.25));
+  }
+  function schedule(){
+    if(!inView||document.hidden||flat){cancelAnimationFrame(frameId);frameId=0;lastTime=null;return;}
+    if(!frameId)frameId=requestAnimationFrame(tick);
+  }
+  // In compact players every manual jump keeps the sequence playing.
+  function jump(step){
+    act({kind:'jump',step});
+    elapsed=0; // choosing a step, even the current one, restarts its timer
+    if(opt.compact)act({kind:'play'});
+  }
+
+  set('steps',el=>{
+    for(const [i,name] of STAGES.entries()){
+      const b=document.createElement('button');
+      b.type='button';b.dataset.step=i;
+      const number=document.createElement('span');number.className='num';number.textContent=i+1;number.setAttribute('aria-hidden','true');
+      const label=document.createElement('span');label.className='lbl';label.textContent=name;
+      b.append(number,label);
+      if(opt.compact)b.setAttribute('aria-label','Step '+(i+1)+': '+name);
+      b.addEventListener('click',()=>jump(i));el.append(b);
+    }
+  });
+  set('cameras',el=>{for(const b of el.children)b.onclick=()=>act({kind:'scene',key:b.dataset.camera});});
+  function switchCase(key){act({kind:'case',key});if(opt.autoplay)act({kind:'play'});}
+  set('case',el=>{el.onchange=e=>switchCase(e.target.value);});
+  set('play',el=>{el.onclick=()=>act({kind:state.playing?'pause':'play'});});
+  for(const k of ['next','back','review','replay'])set(k,el=>{el.onclick=()=>act({kind:k});});
+  set('toggleInput',el=>{el.onclick=()=>act({kind:'input'});});
+  set('opacity',el=>{el.oninput=e=>act({kind:'overlay',value:Number(e.target.value)});});
+  set('flat',el=>{el.onclick=()=>{flat=!flat;render();schedule();};});
+  set('resetView',el=>{el.onclick=()=>{angle=elevation=0;draw();};});
+
+  if(canvas){
+    canvas.onkeydown=e=>{
+      const shifts={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]};
+      if(!shifts[e.key])return;e.preventDefault();
+      angle+=shifts[e.key][0];elevation=Math.max(-.5,Math.min(.8,elevation+shifts[e.key][1]));draw();
+    };
+    canvas.onpointerdown=e=>{
+      if(!e.isPrimary||e.button!==0)return;
+      drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw:angle,pitch:elevation,moved:false};
+      canvas.setPointerCapture(e.pointerId);
+    };
+    canvas.onpointermove=e=>{
+      if(!drag||drag.id!==e.pointerId)return;
+      const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+      if(Math.abs(dx)+Math.abs(dy)>5)drag.moved=true;
+      if(drag.moved){angle=drag.yaw-dx*.008;elevation=Math.max(-.5,Math.min(.8,drag.pitch+dy*.004));draw();}
+    };
+    canvas.onpointerup=e=>{
+      if(!drag||drag.id!==e.pointerId)return;
+      if(!drag.moved&&visibleScene(state)==='orbit'){
+        const rect=canvas.getBoundingClientRect();
+        const hit=hitAreas.find(a=>hcInside(e.clientX-rect.left,e.clientY-rect.top,a.polygon));
+        if(hit)jump(hit.step);
+      }
+      drag=null;
+    };
+    canvas.onpointercancel=canvas.onlostpointercapture=()=>{drag=null;};
+  }
+  document.addEventListener('visibilitychange',()=>{schedule();if(!document.hidden)draw();});
+  const frame=q('frame')||canvas;
+  if(frame&&typeof ResizeObserver!=='undefined')new ResizeObserver(()=>draw()).observe(frame);
+  if(frame&&typeof IntersectionObserver!=='undefined'){
+    new IntersectionObserver(entries=>{inView=entries[entries.length-1].isIntersecting;draw();schedule();}).observe(frame);
+  }
+
+  api.act=act;
+  api.state=()=>state;
+  api.hits=()=>hitAreas;
+  api.canvas=canvas;
+  api.isFlat=()=>flat;
+  api.frames=()=>frames;
+  api.setCase=switchCase;
+  if(opt.autoplay)act({kind:'play'});else render();
+  schedule();
+  return api;
+}
+if(typeof module!=='undefined'&&module.exports)module.exports={createPlayer};
+
+// Standalone page entry point: one full player bound to the page's element ids.
+const hcQuery=new URLSearchParams(location.search);
+window.hcPlayer=createPlayer(document,{caseKey:hcQuery.get('case')||location.hash.slice(1)||'tb'});
 
 </script>
 </body></html>

@@ -3,272 +3,336 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Md Sazzad Hossain Shehan — Data Analyst</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%232F6F4E%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2718%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27Georgia%27%3ES%3C/text%3E%3C/svg%3E">
-<meta name="description" content="Data analyst and applied ML researcher. MS Information Systems, Central Michigan University. Analytics engineering, data quality, and five co-authored classification papers, including two 2026 healthcare-AI papers in Discover Analytics.">
+<title>Md Sazzad Hossain Shehan · Data Analyst &amp; Healthcare AI</title>
+<meta name="description" content="Data analyst and applied ML researcher in Michigan. MS Information Systems, Central Michigan University. Co-author of two 2026 healthcare-AI papers in Discover Analytics, shown here as live 3D walkthroughs.">
+<meta name="theme-color" content="#050b12">
+<meta property="og:title" content="Md Sazzad Hossain Shehan · Data Analyst & Healthcare AI">
+<meta property="og:description" content="Analytics that survives being questioned, and healthcare-AI research you can watch running in 3D.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shehan2020.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23050b12%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2710%27 fill=%27none%27 stroke=%27%235eead4%27 stroke-width=%272%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%273.5%27 fill=%27%23a78bfa%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="modulepreload" href="./assets/hero.js">
+<script>document.documentElement.classList.add('js');</script>
 <style>
 :root{
-  --bg:#FAFAF7; --panel:#FFFFFF; --inset:#F1F2ED;
-  --ink:#191B18; --body:#3D4340; --soft:#71776F;
-  --line:#E3E5DE; --line-faint:#EDEEE9;
-  --brand:#2F6F4E; --brand-tint:#E6F1EA;
-  --clay:#A65A32; --clay-tint:#F6EAE2;
-  --shade:0 1px 2px rgba(25,27,24,.04), 0 10px 28px rgba(25,27,24,.05);
+  --bg:#050b12;--bg2:#08131d;--surface:#0b1823;--surface2:#0f202d;
+  --line:rgba(150,225,215,.11);--line2:rgba(150,225,215,.22);
+  --ink:#ecf7f5;--body:#a9bec2;--soft:#6f888e;
+  --cyan:#5eead4;--violet:#a78bfa;--pink:#f08bc6;--amber:#f6c177;
+  --radius:18px;
+  --display:"Space Grotesk",system-ui,sans-serif;
+  --sans:"Inter",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  color-scheme:dark;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0F1210; --panel:#171B18; --inset:#1D221E;
-    --ink:#ECEFEA; --body:#C2C8C2; --soft:#8A918A;
-    --line:#272D28; --line-faint:#20251F;
-    --brand:#6FBF90; --brand-tint:#132318;
-    --clay:#D69068; --clay-tint:#25190F;
-    --shade:0 1px 2px rgba(0,0,0,.35), 0 10px 28px rgba(0,0,0,.28);
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0F1210; --panel:#171B18; --inset:#1D221E;
-  --ink:#ECEFEA; --body:#C2C8C2; --soft:#8A918A;
-  --line:#272D28; --line-faint:#20251F;
-  --brand:#6FBF90; --brand-tint:#132318;
-  --clay:#D69068; --clay-tint:#25190F;
-  --shade:0 1px 2px rgba(0,0,0,.35), 0 10px 28px rgba(0,0,0,.28);
-}
-
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--bg);color:var(--body);
-  font-family:"Public Sans",-apple-system,system-ui,sans-serif;
-  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;
-}
-.wrap{max-width:58rem;margin:0 auto;padding:0 clamp(1.1rem,4vw,2.2rem)}
+html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(60rem 40rem at 85% -10%,rgba(94,234,212,.10),transparent 60%),
+    radial-gradient(50rem 40rem at -10% 30%,rgba(167,139,250,.08),transparent 60%),
+    linear-gradient(rgba(150,225,215,.035) 1px,transparent 1px) 0 0/56px 56px,
+    linear-gradient(90deg,rgba(150,225,215,.035) 1px,transparent 1px) 0 0/56px 56px;}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1200px,92%);margin:0 auto}
+.mono{font-family:var(--mono)}
+[hidden]{display:none!important}
 
-header{padding:clamp(3rem,9vw,5.5rem) 0 clamp(2rem,5vw,3rem)}
-.kicker{
-  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.7rem;
-  letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:1rem;
-}
-h1{
-  font-family:"Fraunces",Georgia,serif;font-weight:500;
-  font-size:clamp(2.3rem,6.5vw,3.7rem);line-height:1.05;letter-spacing:-.02em;
-  color:var(--ink);margin:0 0 .5rem;text-wrap:balance;
-}
-.role{font-size:clamp(1rem,2.3vw,1.22rem);color:var(--brand);font-weight:500;margin:0 0 1.5rem}
-.lede{font-size:clamp(1rem,2vw,1.1rem);max-width:44rem;margin:0 0 1rem}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
+  background:rgba(5,11,18,.72);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:1rem}
+.brand{display:flex;align-items:center;gap:.65rem;color:var(--ink);font:600 .98rem var(--display);letter-spacing:-.01em}
+.brand:hover{text-decoration:none}
+.mark{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(94,234,212,.25),rgba(167,139,250,.25));border:1px solid var(--line2);font:700 .8rem var(--display);color:var(--cyan)}
+.nav ul{display:flex;gap:.2rem;list-style:none;margin:0;padding:0}
+.nav ul a{color:var(--body);font-size:.86rem;padding:.45rem .7rem;border-radius:8px}
+.nav ul a:hover{color:var(--ink);background:rgba(255,255,255,.04);text-decoration:none}
+.nav .cta{font-size:.82rem;font-weight:600;color:#04201b;background:var(--cyan);padding:.5rem .9rem;border-radius:999px}
+.nav .cta:hover{text-decoration:none;filter:brightness(1.08)}
+@media(max-width:900px){.nav ul{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:clamp(2.5rem,6vw,5rem) 0 clamp(2rem,5vw,4rem)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.pill{display:inline-flex;align-items:center;gap:.55rem;font:500 .74rem var(--mono);letter-spacing:.04em;color:var(--body);
+  padding:.38rem .8rem;border:1px solid var(--line2);border-radius:999px;background:rgba(94,234,212,.05)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 0 rgba(94,234,212,.6);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(94,234,212,.55)}80%,100%{box-shadow:0 0 0 9px rgba(94,234,212,0)}}
+h1{font:700 clamp(2.5rem,6.2vw,4.6rem)/1.02 var(--display);letter-spacing:-.035em;color:var(--ink);margin:1.1rem 0 .9rem}
+h1 .grad{background:linear-gradient(100deg,var(--cyan),#9fe7ff 40%,var(--violet) 80%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:sheen 8s ease-in-out infinite alternate}
+@keyframes sheen{to{background-position:100% 0}}
+.role{font:500 clamp(1rem,1.8vw,1.15rem) var(--display);color:var(--ink);margin:0 0 1rem}
+.role span{color:var(--soft);padding:0 .35rem}
+.lede{font-size:1.04rem;max-width:36rem;margin:0 0 .8rem}
 .lede strong{color:var(--ink);font-weight:600}
-.links{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem}
-.links a{
-  display:inline-flex;align-items:center;padding:.5rem .95rem;
-  border:1px solid var(--line);border-radius:100px;background:var(--panel);
-  color:var(--body);text-decoration:none;font-size:.87rem;font-weight:500;
-  transition:border-color .18s ease,color .18s ease,transform .18s ease;
-}
-.links a:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-1px)}
-.links a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-
-/* thesis panel */
-.thesis{
-  border-left:3px solid var(--clay);background:var(--clay-tint);
-  padding:1.4rem 1.6rem;border-radius:0 5px 5px 0;margin:2.5rem 0 0;
-}
-.thesis h2{
-  font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:1.25rem;
-  color:var(--ink);margin:0 0 .6rem;
-}
-.thesis p{margin:.6rem 0}
-.thesis p:last-child{margin-bottom:0}
-.thesis strong{color:var(--ink)}
-
-section{padding:clamp(2.5rem,6vw,3.8rem) 0;border-top:1px solid var(--line)}
-h2.sec{
-  font-family:"Fraunces",Georgia,serif;font-weight:500;
-  font-size:clamp(1.45rem,3.4vw,1.95rem);color:var(--ink);
-  letter-spacing:-.015em;margin:0 0 .35rem;
-}
-.sub{color:var(--soft);font-size:.94rem;margin:0 0 2rem}
-
-.grid{display:grid;gap:1.05rem}
-@media (min-width:46rem){ .grid.two{grid-template-columns:1fr 1fr} }
-
-.card{
-  background:var(--panel);border:1px solid var(--line);border-radius:6px;
-  padding:1.35rem 1.45rem;box-shadow:var(--shade);
-  transition:border-color .2s ease,transform .2s ease;
-  display:flex;flex-direction:column;
-}
-.card:hover{border-color:var(--brand);transform:translateY(-2px)}
-.card h3{margin:0 0 .1rem;font-size:1.12rem;font-weight:600;color:var(--ink)}
-.card h3 a{color:inherit;text-decoration:none}
-.card h3 a:hover{color:var(--brand)}
-.card h3 a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-.meta{
-  font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.07em;
-  text-transform:uppercase;color:var(--soft);margin-bottom:.55rem;
-}
-.card p{margin:0 0 .85rem;font-size:.92rem}
-.card p.point{color:var(--ink)}
-.chips{display:flex;flex-wrap:wrap;gap:.32rem;margin-top:auto}
-.chip{
-  font-family:"IBM Plex Mono",monospace;font-size:.65rem;
-  padding:.2rem .48rem;border:1px solid var(--line);border-radius:3px;
-  color:var(--soft);background:var(--inset);
-}
-.badge{
-  display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.6rem;
-  letter-spacing:.08em;text-transform:uppercase;padding:.18rem .45rem;
-  border-radius:3px;background:var(--brand-tint);color:var(--brand);
-  margin-left:.4rem;vertical-align:middle;
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.6rem 0 0}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:600 .88rem var(--sans);padding:.72rem 1.15rem;border-radius:12px;border:1px solid var(--line2);color:var(--ink);background:rgba(255,255,255,.03);transition:transform .2s,border-color .2s,background .2s}
+.btn:hover{text-decoration:none;transform:translateY(-2px);border-color:var(--cyan);background:rgba(94,234,212,.06)}
+.btn.primary{background:linear-gradient(135deg,var(--cyan),#7dd3fc);color:#03201b;border-color:transparent;box-shadow:0 10px 30px -10px rgba(94,234,212,.55)}
+.btn.primary:hover{filter:brightness(1.06)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin-top:2.2rem;max-width:40rem}
+.stat{border:1px solid var(--line);border-radius:14px;padding:.8rem .9rem;background:rgba(11,24,35,.6)}
+.stat b{display:block;font:700 1.35rem/1.1 var(--display);color:var(--ink)}
+.stat span{display:block;font-size:.72rem;line-height:1.35;color:var(--soft);margin-top:.3rem}
+.scope{position:relative;aspect-ratio:1/1;max-height:600px;width:100%;margin-inline:auto;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(94,234,212,.12),rgba(94,234,212,.03) 60%,transparent 72%)}
+.scope::before{content:"";position:absolute;inset:6%;border-radius:50%;border:1px dashed rgba(150,225,215,.16);animation:spin 60s linear infinite}
+.scope::after{content:"";position:absolute;inset:-1%;border-radius:50%;border:1px solid rgba(150,225,215,.07)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scope canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scope-label{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);display:flex;align-items:center;gap:.7rem;white-space:nowrap;
+  font:500 .74rem var(--mono);color:var(--body);padding:.45rem .85rem;border-radius:999px;border:1px solid var(--line2);background:rgba(5,11,18,.78);backdrop-filter:blur(8px)}
+.scope-label b{color:var(--ink);font-weight:500}
+.dots{display:flex;gap:4px}.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.18);transition:background .4s,transform .4s}
+.dots i.on{background:var(--cyan);transform:scale(1.25)}
+.corner{position:absolute;font:500 .62rem var(--mono);letter-spacing:.12em;color:var(--soft);text-transform:uppercase}
+.corner.tl{top:4%;left:2%}.corner.tr{top:4%;right:2%;text-align:right}
+@media(max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}
+  .scope{max-width:460px;order:-1}
+  .stats{grid-template-columns:repeat(2,1fr)}
 }
 
-/* pitfalls list - the distinctive bit */
-.pitfalls{display:grid;gap:.85rem}
-.pitfall{
-  display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start;
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:5px;padding:1rem 1.2rem;
-}
-.pitfall .n{
-  font-family:"Fraunces",Georgia,serif;font-size:1.5rem;font-weight:500;
-  color:var(--clay);line-height:1;padding-top:.1rem;
-}
-.pitfall b{display:block;color:var(--ink);font-size:.97rem;margin-bottom:.15rem}
-.pitfall span{font-size:.9rem;color:var(--body)}
+/* sections */
+section{padding:clamp(3.5rem,8vw,6rem) 0}
+.eyebrow{font:500 .72rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);display:flex;align-items:center;gap:.6rem;margin:0 0 .8rem}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+h2{font:700 clamp(1.85rem,4.2vw,2.9rem)/1.08 var(--display);letter-spacing:-.03em;color:var(--ink);margin:0 0 .8rem}
+.intro{max-width:44rem;font-size:1.02rem;margin:0 0 2.4rem}
+.card{position:relative;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,rgba(15,32,45,.75),rgba(9,20,30,.75));padding:1.4rem 1.5rem;transition:border-color .25s,transform .25s}
+.card:hover{border-color:var(--line2);transform:translateY(-3px)}
+.card h3{font:600 1.12rem/1.3 var(--display);color:var(--ink);margin:0 0 .35rem;letter-spacing:-.01em}
+.card h3 a{color:inherit}
+.meta{font:500 .68rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:0 0 .6rem}
+.card p{margin:0 0 .8rem;font-size:.93rem}
+.card .point{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto}
+.chip{font:500 .68rem var(--mono);padding:.22rem .55rem;border-radius:6px;border:1px solid var(--line);color:var(--body);background:rgba(255,255,255,.025)}
+.grid{display:grid;gap:1rem}
+.grid.two{grid-template-columns:repeat(2,1fr)}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.grid.two,.grid.three{grid-template-columns:1fr}}
+.grid .card{display:flex;flex-direction:column}
 
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.3rem}
-.skillgroup h4{
-  font-family:"IBM Plex Mono",monospace;font-size:.65rem;letter-spacing:.11em;
-  text-transform:uppercase;color:var(--soft);margin:0 0 .5rem;font-weight:500;
-}
-.skillgroup p{margin:0;font-size:.9rem}
+/* live models */
+#live{position:relative}
+.live-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}
+@media(max-width:1100px){.live-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.live-grid .live:last-child{grid-column:1/-1}}
+@media(max-width:720px){.live-grid{grid-template-columns:1fr}.live-grid .live:last-child{grid-column:auto}}
+.live{--accent:var(--cyan);display:flex;flex-direction:column;border:1px solid var(--line);border-radius:22px;overflow:hidden;
+  background:linear-gradient(180deg,var(--surface2),var(--surface));transition:border-color .3s,box-shadow .3s,transform .3s}
+.live[data-live="wbc"]{--accent:var(--pink)}.live[data-live="mri"]{--accent:var(--violet)}
+.live:hover,.live.flash{border-color:color-mix(in srgb,var(--accent) 55%,transparent);box-shadow:0 20px 60px -25px color-mix(in srgb,var(--accent) 60%,transparent);transform:translateY(-3px)}
+.live-frame{position:relative;aspect-ratio:16/10.5;background:#091b27}
+.live-frame canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.live-frame canvas:active{cursor:grabbing}
+.hud{position:absolute;inset:.8rem .9rem auto;display:flex;justify-content:space-between;align-items:center;pointer-events:none;font:500 .66rem var(--mono);letter-spacing:.08em;color:#d7ece8}
+.hud .tag{padding:.25rem .55rem;border-radius:999px;background:rgba(5,11,18,.6);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px)}
+.rec{display:inline-flex;align-items:center;gap:.4rem}
+.rec i{width:7px;height:7px;border-radius:50%;background:#ff6b6b;animation:blink 1.4s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.hud-bottom{position:absolute;left:.9rem;right:.9rem;bottom:.75rem;display:flex;justify-content:space-between;pointer-events:none;font:500 .66rem var(--mono);color:#cfe3df;letter-spacing:.06em}
+.bar{height:3px;background:rgba(255,255,255,.06)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#fff)}
+.live-body{padding:1.15rem 1.25rem 1.25rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
+.live-title{display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem}
+.live-title h3{font:600 1.15rem/1.25 var(--display);color:var(--ink);margin:0}
+.live-title .sub{display:block;font-size:.8rem;color:var(--soft);margin-top:.15rem}
+.badge{flex:none;font:500 .62rem var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:.25rem .5rem;border-radius:6px;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.now{border-left:2px solid var(--accent);padding:.1rem 0 .1rem .8rem;min-height:6.4rem}
+.now .stage{font:500 .66rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.now b{display:block;color:var(--ink);font:600 .98rem/1.35 var(--display);margin:.15rem 0 .25rem}
+.now p{margin:0;font-size:.85rem;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:.35rem}
+.steps button{font:500 .66rem var(--sans);color:var(--soft);background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:9px;padding:.45rem .2rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.15rem;transition:all .25s}
+.steps button .num{font:600 .74rem var(--mono);color:var(--body)}
+.steps button:hover{border-color:var(--line2);color:var(--ink)}
+.steps button[aria-current=step]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--ink)}
+.steps button[aria-current=step] .num{color:var(--accent)}
+@media(max-width:420px){.steps .lbl{display:none}}
+.live-links{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:auto;padding-top:.3rem}
+.live-links a{font:500 .78rem var(--sans);color:var(--body);padding:.38rem .7rem;border-radius:999px;border:1px solid var(--line)}
+.live-links a:hover{text-decoration:none;color:var(--ink);border-color:var(--accent)}
+.live-links a.go{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.note{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;justify-content:space-between;margin-top:1.2rem;font-size:.8rem;color:var(--soft)}
 
-.timeline{display:grid;gap:0}
-.entry{
-  display:grid;grid-template-columns:8rem 1fr;gap:1.3rem;
-  padding:1.1rem 0;border-bottom:1px solid var(--line-faint);
-}
-.entry:last-child{border-bottom:none}
-.when{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--soft);padding-top:.2rem}
-.what b{display:block;color:var(--ink);font-size:1rem}
-.what .org{font-size:.86rem;color:var(--brand);margin:.05rem 0 .4rem}
-.what p{margin:0;font-size:.89rem}
-.what ul{margin:.3rem 0 0;padding-left:1.05rem;font-size:.89rem}
-.what li{margin:.18rem 0}
+/* publications */
+.pub{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+@media(max-width:900px){.pub{grid-template-columns:1fr}}
+.pub .card{display:flex;flex-direction:column;gap:.2rem;overflow:hidden}
+.pub .card::after{content:"";position:absolute;inset:auto -30% -60% auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(closest-side,var(--glow,rgba(94,234,212,.14)),transparent);pointer-events:none}
+.pub .card:nth-child(2){--glow:rgba(240,139,198,.14)}
+.pub h3{font-size:1.08rem;line-height:1.4}
+.authors{font-size:.85rem;margin:.2rem 0 .8rem}
+.authors strong{color:var(--ink);font-weight:600;background:rgba(94,234,212,.12);padding:0 .25rem;border-radius:4px}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:auto}
+.actions a,.actions button{font:600 .8rem var(--sans);padding:.5rem .9rem;border-radius:10px;border:1px solid var(--line2);color:var(--ink);background:rgba(255,255,255,.03);cursor:pointer}
+.actions a:hover,.actions button:hover{text-decoration:none;border-color:var(--cyan)}
+.actions button{background:rgba(94,234,212,.1);border-color:rgba(94,234,212,.45);color:var(--cyan)}
 
-footer{padding:2.6rem 0 3.6rem;border-top:1px solid var(--line);text-align:center;color:var(--soft);font-size:.86rem}
-footer a{color:var(--brand);text-decoration:none}
-footer a:hover{text-decoration:underline}
+/* pitfalls */
+.pitfalls{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+@media(max-width:900px){.pitfalls{grid-template-columns:1fr}}
+.pitfall .n{font:700 2.4rem/1 var(--display);background:linear-gradient(135deg,var(--amber),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:.6rem}
+.pitfall b{display:block;color:var(--ink);font:600 1.02rem var(--display);margin-bottom:.3rem}
+.pitfall span{font-size:.92rem}
 
-@media (max-width:36rem){
-  .entry{grid-template-columns:1fr;gap:.25rem}
-  .when{padding-top:0}
-}
+/* tools, certs, experience */
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+@media(max-width:900px){.tools{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.tools{grid-template-columns:1fr}}
+.tools h4{font:500 .7rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin:0 0 .6rem}
+.tools .chips{margin:0}
+.timeline{position:relative;margin-left:.4rem;border-left:1px solid var(--line2)}
+.entry{position:relative;padding:0 0 2rem 1.8rem}
+.entry:last-child{padding-bottom:0}
+.entry::before{content:"";position:absolute;left:-6px;top:.45rem;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan);box-shadow:0 0 12px rgba(94,234,212,.6)}
+.entry .when{font:500 .74rem var(--mono);color:var(--soft)}
+.entry b{display:block;color:var(--ink);font:600 1.08rem var(--display);margin-top:.15rem}
+.entry .org{color:var(--cyan);font-size:.88rem;margin:.1rem 0 .45rem}
+.entry p,.entry ul{margin:0;font-size:.92rem}
+.entry ul{padding-left:1.1rem}
+.entry li{margin:.2rem 0}
+.split{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+.certs{display:grid;gap:1rem}
 
-/* healthcare AI walkthrough, publications, certifications */
-.links a.primary{background:var(--brand);border-color:var(--brand);color:#fff}
-.links a.primary:hover{color:#fff;filter:brightness(1.1)}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .links a.primary{color:#0F1210} }
-:root[data-theme="dark"] .links a.primary{color:#0F1210}
-.links.nav{margin-top:.7rem}
-.casebar{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}
-.casebar button{font:inherit;font-size:.86rem;font-weight:500;cursor:pointer;
-  padding:.5rem .95rem;border:1px solid var(--line);border-radius:100px;background:var(--panel);color:var(--body)}
-.casebar button:hover{border-color:var(--brand);color:var(--brand)}
-.casebar button[aria-pressed="true"]{background:var(--brand-tint);border-color:var(--brand);color:var(--brand)}
-.casebar button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-.walk{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f5f5ef;box-shadow:var(--shade)}
-.walk iframe{display:block;width:100%;height:900px;border:0;background:#f5f5ef}
-.walk .idle{display:grid;place-items:center;height:600px;color:#50615d;font-size:.92rem}
-.walknote{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1.2rem;
-  margin:.8rem 0 0;font-size:.82rem;color:var(--soft)}
-.walknote a{color:var(--brand)}
-@media (max-width:660px){ .walk iframe,.walk .idle{height:1240px} }
-.pub{display:grid;gap:1.05rem}
-.pub .card h3{font-size:1.05rem;line-height:1.4}
-.pub .authors{font-size:.86rem;margin:0 0 .5rem;color:var(--body)}
-.pub .authors strong{color:var(--ink);font-weight:600;background:var(--brand-tint);padding:0 .2rem;border-radius:2px}
-.actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
-.actions a,.actions button{font:inherit;font-size:.82rem;font-weight:500;text-decoration:none;cursor:pointer;
-  padding:.38rem .8rem;border:1px solid var(--line);border-radius:100px;background:var(--panel);color:var(--body)}
-.actions a:hover,.actions button:hover{border-color:var(--brand);color:var(--brand)}
-.actions button{background:var(--brand-tint);border-color:var(--brand);color:var(--brand)}
-.actions a:focus-visible,.actions button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-.certs{display:grid;gap:1.05rem}
-@media (min-width:46rem){ .certs{grid-template-columns:1fr 1fr} }
-@media (prefers-reduced-motion:reduce){
-  *{transition:none!important;scroll-behavior:auto!important}
-}
+/* contact */
+.contact{text-align:center;border:1px solid var(--line2);border-radius:28px;padding:clamp(2.5rem,6vw,4.5rem) 1.5rem;
+  background:radial-gradient(40rem 20rem at 50% 0,rgba(94,234,212,.12),transparent 70%),linear-gradient(180deg,var(--surface2),var(--surface))}
+.contact h2{margin-bottom:.6rem}
+.contact p{max-width:34rem;margin:0 auto 1.6rem}
+.contact .btns{justify-content:center;margin:0}
+footer{padding:2rem 0 3rem;color:var(--soft);font-size:.8rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;justify-content:space-between}
+
+/* reveal: always animates, content stays visible without JavaScript */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.08s}.js .reveal.d2{transition-delay:.16s}.js .reveal.d3{transition-delay:.24s}
+@media print{.nav,.scope,.live-frame,.bar{display:none}body{background:#fff;color:#222}}
 </style>
 </head>
 <body>
 
-<header>
+<nav class="nav" aria-label="Main">
   <div class="wrap">
-    <div class="kicker">Michigan, United States</div>
-    <h1>Md Sazzad Hossain Shehan</h1>
-    <p class="role">Data Analyst · Information Systems · Applied Machine Learning</p>
-    <p class="lede">
-      I work where <strong>data analysis</strong> meets <strong>applied machine
-      learning</strong> — building reporting that survives being questioned, and
-      co-authoring research on classification.
-    </p>
-    <p class="lede">
-      The thread running through both is not modelling. It is
-      <strong>knowing which number to report</strong>.
-    </p>
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true">SH</span>Md Sazzad Hossain Shehan</a>
+    <ul>
+      <li><a href="#live">Live models</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#experience">Experience</a></li>
+    </ul>
+    <a class="cta" href="#contact">Contact</a>
+  </div>
+</nav>
 
-    <div class="links">
-      <a href="https://github.com/shehan2020">GitHub</a>
-      <a href="https://www.linkedin.com/in/md-sazzad-hossain-shehan">LinkedIn</a>
-      <a href="https://doi.org/10.1109/ICECIT54077.2021.9641243">IEEE publication</a>
-      <a href="mailto:sazzad.shehan93@gmail.com">sazzad.shehan93@gmail.com</a>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="pill reveal"><i></i>Michigan, USA · Open to data analyst roles</span>
+      <h1 class="reveal d1">Md Sazzad<br>Hossain <span class="grad">Shehan</span></h1>
+      <p class="role reveal d1">Data Analyst<span>/</span>Information Systems<span>/</span>Applied Machine Learning</p>
+      <p class="lede reveal d2">I work where <strong>data analysis</strong> meets <strong>applied machine learning</strong>: building reporting that survives being questioned, and co-authoring research on medical image classification.</p>
+      <p class="lede reveal d2">The thread running through both is not modelling. It is <strong>knowing which number to report</strong>.</p>
+      <div class="btns reveal d3">
+        <a class="btn primary" href="#live">▶ Watch the models live</a>
+        <a class="btn" href="#publications">Publications</a>
+        <a class="btn" href="https://github.com/shehan2020">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/md-sazzad-hossain-shehan">LinkedIn</a>
+      </div>
+      <div class="stats reveal d3">
+        <div class="stat"><b>2</b><span>healthcare-AI papers, Discover Analytics 2026</span></div>
+        <div class="stat"><b>IEEE</b><span>ICECIT 2021 publication</span></div>
+        <div class="stat"><b>MS</b><span>Information Systems, Central Michigan</span></div>
+        <div class="stat"><b>30%</b><span>reporting time cut with Tableau</span></div>
+      </div>
     </div>
-
-    <nav class="links nav" aria-label="Sections">
-      <a class="primary" href="#explore">Explore healthcare AI</a>
-      <a href="#publications">Publications</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
-    </nav>
-
-    <div class="thesis">
-      <h2>What most of this work is actually about</h2>
-      <p>Several of these projects are built around a <strong>metric being wrong</strong>
-        rather than a model being better. Each of the cases below produces a number
-        that looks like an answer, passes review, and sends people in the wrong
-        direction.</p>
-      <p>Catching them is most of what an analyst is for.</p>
+    <div class="scope reveal d2" aria-label="Animated 3D point cloud morphing between a chest, a white blood cell and a brain">
+      <canvas id="hero3d" aria-hidden="true"></canvas>
+      <span class="corner tl">3D · point cloud</span>
+      <span class="corner tr">Synthetic<br>geometry</span>
+      <div class="scope-label" id="heroLabel" aria-live="off">
+        <span class="dots"><i data-hero-dot="0" class="on"></i><i data-hero-dot="1"></i><i data-hero-dot="2"></i></span>
+        <b data-hero="name">Chest X-ray</b><span data-hero="model">TBFuseFormer</span>
+      </div>
     </div>
   </div>
 </header>
 
-<section id="explore">
+<section id="live">
   <div class="wrap">
-    <h2 class="sec">Explore healthcare AI</h2>
-    <p class="sub">Follow one medical image from acquisition through AI analysis to human review. Interactive research illustration · simulated output.</p>
-    <div class="casebar" role="group" aria-label="Choose an example">
-      <button type="button" data-explore="tb" aria-pressed="true">Chest X-ray · TB classification</button>
-      <button type="button" data-explore="wbc" aria-pressed="false">Blood smear · White blood cell classification</button>
-      <button type="button" data-explore="mri" aria-pressed="false">Brain MRI · Illustrative segmentation</button>
+    <p class="eyebrow reveal">Inside medical AI</p>
+    <h2 class="reveal">Three models, running live</h2>
+    <p class="intro reveal">Each panel follows one medical image from acquisition through AI analysis to human review, in 3D. They play on their own and loop. Drag any scene to orbit it, or pick a step.</p>
+
+    <div class="live-grid">
+      <article class="live reveal" data-live="tb" id="live-tb" aria-labelledby="live-tb-title">
+        <div class="live-frame" data-hc="frame">
+          <canvas data-hc="scene" data-dpr="1.5" tabindex="0" aria-label="Chest X-ray walkthrough, animated 3D scene. Drag to orbit, or focus and use the arrow keys."></canvas>
+          <div class="hud"><span class="tag" data-hc="sceneName">Imaging lab</span><span class="tag rec"><i></i>LIVE · SIMULATED</span></div>
+          <div class="hud-bottom"><span data-hc="stepCounter">STEP 01 / 05</span><span data-hc="caseTag">Radiograph</span></div>
+        </div>
+        <div class="bar" aria-hidden="true"><i data-hc="progress"></i></div>
+        <div class="live-body">
+          <div class="live-title"><div><h3 id="live-tb-title">TBFuseFormer</h3><span class="sub">Chest X-ray · TB classification</span></div><span class="badge">Published</span></div>
+          <div class="now"><span class="stage" data-hc="stageName">Acquire</span><b data-hc="stepTitle">Acquire the chest image</b><p data-hc="explanation">A scan plane crosses a schematic chest.</p></div>
+          <div class="steps" data-hc="steps" role="group" aria-label="TB walkthrough steps"></div>
+          <div class="live-links"><a href="https://doi.org/10.1007/s44257-026-00092-3">Paper</a><a href="https://github.com/shehan2020/TBFuseFormer">Code</a><a class="go" href="./experiences/Healthcare_AI_3D.html?case=tb">Full walkthrough ↗</a></div>
+        </div>
+      </article>
+
+      <article class="live reveal d1" data-live="wbc" id="live-wbc" aria-labelledby="live-wbc-title">
+        <div class="live-frame" data-hc="frame">
+          <canvas data-hc="scene" data-dpr="1.5" tabindex="0" aria-label="Blood smear walkthrough, animated 3D scene. Drag to orbit, or focus and use the arrow keys."></canvas>
+          <div class="hud"><span class="tag" data-hc="sceneName">Imaging lab</span><span class="tag rec"><i></i>LIVE · SIMULATED</span></div>
+          <div class="hud-bottom"><span data-hc="stepCounter">STEP 01 / 05</span><span data-hc="caseTag">Microscopy</span></div>
+        </div>
+        <div class="bar" aria-hidden="true"><i data-hc="progress"></i></div>
+        <div class="live-body">
+          <div class="live-title"><div><h3 id="live-wbc-title">WBC Attention Fusion</h3><span class="sub">Blood smear · five-class white blood cells</span></div><span class="badge">Published</span></div>
+          <div class="now"><span class="stage" data-hc="stageName">Acquire</span><b data-hc="stepTitle">Acquire a cell field</b><p data-hc="explanation">A synthetic smear contains a nucleated white cell.</p></div>
+          <div class="steps" data-hc="steps" role="group" aria-label="White blood cell walkthrough steps"></div>
+          <div class="live-links"><a href="https://doi.org/10.1007/s44257-026-00086-1">Paper</a><a href="https://github.com/shehan2020/WBC-Attention-Fusion">Code</a><a class="go" href="./experiences/Healthcare_AI_3D.html?case=wbc">Full walkthrough ↗</a></div>
+        </div>
+      </article>
+
+      <article class="live reveal d2" data-live="mri" id="live-mri" aria-labelledby="live-mri-title">
+        <div class="live-frame" data-hc="frame">
+          <canvas data-hc="scene" data-dpr="1.5" tabindex="0" aria-label="Brain MRI walkthrough, animated 3D scene. Drag to orbit, or focus and use the arrow keys."></canvas>
+          <div class="hud"><span class="tag" data-hc="sceneName">Imaging lab</span><span class="tag rec"><i></i>LIVE · SIMULATED</span></div>
+          <div class="hud-bottom"><span data-hc="stepCounter">STEP 01 / 05</span><span data-hc="caseTag">Axial slice</span></div>
+        </div>
+        <div class="bar" aria-hidden="true"><i data-hc="progress"></i></div>
+        <div class="live-body">
+          <div class="live-title"><div><h3 id="live-mri-title">Brain MRI segmentation</h3><span class="sub">Axial slice · tumour region mask</span></div><span class="badge">Educational</span></div>
+          <div class="now"><span class="stage" data-hc="stageName">Acquire</span><b data-hc="stepTitle">Acquire an axial slice</b><p data-hc="explanation">The scan plane moves across a synthetic brain volume.</p></div>
+          <div class="steps" data-hc="steps" role="group" aria-label="Brain MRI walkthrough steps"></div>
+          <div class="live-links"><a class="go" href="./experiences/Healthcare_AI_3D.html?case=mri">Full walkthrough ↗</a></div>
+        </div>
+      </article>
     </div>
-    <div class="walk" id="walk"><div class="idle" id="walkIdle">Loads when you scroll here.</div></div>
-    <div class="walknote">
-      <span>Synthetic images and scripted outputs. No patient data, no model inference. The MRI case is an educational example and is not one of the two publications.</span>
-      <a id="walkFull" href="./experiences/Healthcare_AI_3D.html?case=tb">Open full page ↗</a>
-    </div>
-    <noscript><p>JavaScript is off. <a href="./experiences/Healthcare_AI_3D.html">Open the walkthrough on its own page</a>.</p></noscript>
+    <div class="note reveal"><span>Synthetic images and scripted outputs. No patient data and no model inference run in the browser. The MRI case is an educational example, not one of the publications.</span><span>Rendered in real time on a 2D canvas, no plugins.</span></div>
   </div>
 </section>
 
 <section id="publications">
   <div class="wrap">
-    <h2 class="sec">Publications</h2>
-    <p class="sub">Two 2026 papers in <em>Discover Analytics</em>. Author order as published.</p>
+    <p class="eyebrow reveal">Publications</p>
+    <h2 class="reveal">Two 2026 papers in <em>Discover Analytics</em></h2>
+    <p class="intro reveal">Author order as published. The code repositories are paper-based reconstructions, not the authors' original code; each README states what was and was not run.</p>
     <div class="pub">
-      <article class="card">
-        <div class="meta">Discover Analytics · 2026</div>
+      <article class="card reveal">
+        <p class="meta">Discover Analytics · 2026</p>
         <h3>Leakage aware tuberculosis detection from chest X-ray images using TBFuseFormer with Swin Transformer V2 and pretrained DINOv2 feature fusion.</h3>
         <p class="authors">Abdur Rahim, <strong>Md. Sazzad Hossain Shehan</strong>, Mazharul Islam, Md. Mizanur Rahman, Md. Sumon Rana, Md. Azharul Islam, Md. Fakrul Alam, Sumayya Jahan, and Dinar Ibn Raihan.</p>
         <div class="actions">
@@ -277,8 +341,8 @@ footer a:hover{text-decoration:underline}
           <a href="https://github.com/shehan2020/TBFuseFormer">Code</a>
         </div>
       </article>
-      <article class="card">
-        <div class="meta">Discover Analytics · 2026</div>
+      <article class="card reveal d1">
+        <p class="meta">Discover Analytics · 2026</p>
         <h3>Attention guided hybrid fusion of MobileNetV3 DenseNet121 and DINOv2 for five class white blood cell classification.</h3>
         <p class="authors"><strong>Md Sazzad Hossain Shehan</strong>, Mazharul Islam, Abdur Rahim, Mukther Uddin, Md Mizanur Rahman, Md Sumon Rana, Md Azharul Islam, Mohammed Majid Bakhsh, Maria Kabtia, and Dinar Ibn Raihan.</p>
         <div class="actions">
@@ -288,339 +352,249 @@ footer a:hover{text-decoration:underline}
         </div>
       </article>
     </div>
-    <p class="sub" style="margin:1rem 0 0">The code repositories are paper-based reconstructions, not the authors' original code. Each README states what was and was not run.</p>
   </div>
 </section>
 
-<section>
+<section id="pitfalls">
   <div class="wrap">
-    <h2 class="sec">Four numbers that lie</h2>
-    <p class="sub">Each of these is handled explicitly in one of the repositories below</p>
-
+    <p class="eyebrow reveal">What the work is actually about</p>
+    <h2 class="reveal">Four numbers that lie</h2>
+    <p class="intro reveal">Several of these projects are built around a <strong>metric being wrong</strong> rather than a model being better. Each case below produces a number that looks like an answer, passes review, and sends people in the wrong direction. Catching them is most of what an analyst is for.</p>
     <div class="pitfalls">
-      <div class="pitfall">
-        <div class="n">01</div>
-        <div>
-          <b>Accuracy on an imbalanced dataset</b>
-          <span>Across seven dermoscopy classes the imbalance runs past 58:1. A model
-            that predicts "nevus" every time scores about 0.67 — and has never once
-            identified a melanoma.</span>
-        </div>
-      </div>
-      <div class="pitfall">
-        <div class="n">02</div>
-        <div>
-          <b>Rule confidence without lift</b>
-          <span>If 80% of baskets contain a carrier bag, then <em>beer → carrier bag</em>
-            has 80% confidence and means nothing. The bag was going in regardless.
-            Lift divides that out; below 1.0 the items are substitutes.</span>
-        </div>
-      </div>
-      <div class="pitfall">
-        <div class="n">03</div>
-        <div>
-          <b>An AUC with no threshold attached</b>
-          <span>0.84 AUC tells an operator nothing actionable. The threshold is an
-            economic decision — what an offer costs against what a customer is worth
-            — and it is almost never 0.5.</span>
-        </div>
-      </div>
-      <div class="pitfall">
-        <div class="n">04</div>
-        <div>
-          <b>Percent complete on a late project</b>
-          <span>"70% done, 80% spent" cannot tell you whether the project is slow or
-            expensive. Those need opposite responses — one calls for capacity, the
-            other for cost control.</span>
-        </div>
-      </div>
+      <div class="card pitfall reveal"><div class="n">01</div><b>Accuracy on an imbalanced dataset</b><span>Across seven dermoscopy classes the imbalance runs past 58:1. A model that predicts "nevus" every time scores about 0.67, and has never once identified a melanoma.</span></div>
+      <div class="card pitfall reveal d1"><div class="n">02</div><b>Rule confidence without lift</b><span>If 80% of baskets contain a carrier bag, then <em>beer → carrier bag</em> has 80% confidence and means nothing. The bag was going in regardless. Lift divides that out; below 1.0 the items are substitutes.</span></div>
+      <div class="card pitfall reveal"><div class="n">03</div><b>An AUC with no threshold attached</b><span>0.84 AUC tells an operator nothing actionable. The threshold is an economic decision, what an offer costs against what a customer is worth, and it is almost never 0.5.</span></div>
+      <div class="card pitfall reveal d1"><div class="n">04</div><b>Percent complete on a late project</b><span>"70% done, 80% spent" cannot tell you whether the project is slow or expensive. Those need opposite responses: one calls for capacity, the other for cost control.</span></div>
     </div>
   </div>
 </section>
 
-<section>
+<section id="projects">
   <div class="wrap">
-    <h2 class="sec">Analytics and data engineering</h2>
-    <p class="sub">The day-job discipline, written up properly</p>
-
-    <div class="grid two">
-
-      <article class="card">
-        <div class="meta">ETL · Reporting</div>
+    <p class="eyebrow reveal">Analytics and data engineering</p>
+    <h2 class="reveal">The day-job discipline, written up properly</h2>
+    <p class="intro reveal">Six open repositories, each built around a decision rather than a dashboard.</p>
+    <div class="grid three">
+      <article class="card reveal">
+        <p class="meta">ETL · Reporting</p>
         <h3><a href="https://github.com/shehan2020/retail-analytics-pipeline">Retail Analytics Pipeline</a></h3>
         <p class="point">Replaces a monthly Excel pack rebuilt by hand every cycle.</p>
-        <p>Linear and deliberately boring: extract → validate → transform → aggregate
-          → publish. Validation sits before transform and <em>raises</em> — a pipeline
-          producing a confident wrong report is worse than one that stops. Every run
-          leaves a manifest with row counts and an input fingerprint.</p>
+        <p>Extract → validate → transform → aggregate → publish. Validation sits before transform and <em>raises</em>: a pipeline producing a confident wrong report is worse than one that stops. Every run leaves a manifest with row counts and an input fingerprint.</p>
         <div class="chips"><span class="chip">pandas</span><span class="chip">provenance</span><span class="chip">KPI definitions</span></div>
       </article>
-
-      <article class="card">
-        <div class="meta">SQL</div>
+      <article class="card reveal d1">
+        <p class="meta">SQL</p>
         <h3><a href="https://github.com/shehan2020/sql-analytics-toolkit">SQL Analytics Toolkit</a></h3>
         <p class="point">Cohort retention, RFM, funnel, Pareto and gap detection.</p>
-        <p>Portable across SQLite and PostgreSQL, each with a runnable example.
-          Documents the two traps that produce plausible wrong answers: retention
-          measured against the previous period instead of the original cohort, and
-          RFM recency scored in the wrong direction — which labels your best
-          customers as lapsed.</p>
+        <p>Portable across SQLite and PostgreSQL. Documents two traps that produce plausible wrong answers: retention measured against the previous period instead of the original cohort, and RFM recency scored in the wrong direction.</p>
         <div class="chips"><span class="chip">window functions</span><span class="chip">cohorts</span><span class="chip">RFM</span></div>
       </article>
-
-      <article class="card">
-        <div class="meta">Data quality</div>
+      <article class="card reveal d2">
+        <p class="meta">Data quality</p>
         <h3><a href="https://github.com/shehan2020/dataqa">DataQA</a></h3>
         <p class="point">Declarative checks that fail before bad data reaches a report.</p>
-        <p>Written after a report was quietly wrong for six weeks: an upstream export
-          started sending <strong>empty strings where it had sent nulls</strong>.
-          Nothing errored. No null check finds that. Suites are YAML, severity is
-          explicit, and failures carry example rows.</p>
+        <p>Written after a report was quietly wrong for six weeks: an upstream export started sending <strong>empty strings where it had sent nulls</strong>. Nothing errored. Suites are YAML, severity is explicit, failures carry example rows.</p>
         <div class="chips"><span class="chip">validation</span><span class="chip">profiling</span><span class="chip">YAML suites</span></div>
       </article>
-
-      <article class="card">
-        <div class="meta">Business analytics</div>
+      <article class="card reveal">
+        <p class="meta">Business analytics</p>
         <h3><a href="https://github.com/shehan2020/customer-churn-analytics">Customer Churn Analytics</a></h3>
         <p class="point">Carries through to the decision, not just the AUC.</p>
-        <p>Calibration compared on Brier score against the uncalibrated model, because
-          isotonic overfits on a small validation set. Then the threshold is solved
-          economically — and the baseline it is measured against is
-          <em>doing nothing</em>, which is the honest comparison.</p>
+        <p>Calibration compared on Brier score against the uncalibrated model, because isotonic overfits on a small validation set. The threshold is solved economically, measured against <em>doing nothing</em>.</p>
         <div class="chips"><span class="chip">calibration</span><span class="chip">expected value</span><span class="chip">scikit-learn</span></div>
       </article>
-
-      <article class="card">
-        <div class="meta">Retail analytics</div>
+      <article class="card reveal d1">
+        <p class="meta">Retail analytics</p>
         <h3><a href="https://github.com/shehan2020/market-basket-analysis">Market Basket Analysis</a></h3>
         <p class="point">Apriori and FP-Growth written out, then cross-checked.</p>
-        <p>Two independent implementations that must produce identical itemsets — and
-          the test suite asserts it. The commercially useful part is not the algorithm
-          but knowing to rank by lift, with leverage and conviction alongside because
-          lift is symmetric and unstable on rare items.</p>
+        <p>Two independent implementations that must produce identical itemsets, and the test suite asserts it. Rules are ranked by lift, with leverage and conviction alongside because lift is unstable on rare items.</p>
         <div class="chips"><span class="chip">association rules</span><span class="chip">Apriori</span><span class="chip">FP-Growth</span></div>
       </article>
-
-      <article class="card">
-        <div class="meta">Java · Project management</div>
+      <article class="card reveal d2">
+        <p class="meta">Java · Project management</p>
         <h3><a href="https://github.com/shehan2020/project-risk-register">Project Risk Register</a></h3>
         <p class="point">Because 1–5 risk scores cannot answer the only question that matters.</p>
-        <p>Multiplying "probability 4" by "impact 3" gives a 12 with no unit — it
-          cannot be summed or compared to budget. Storing real quantities makes
-          exposure into money. Contingency then comes from simulation, since the sum
-          of expected values is exceeded half the time.</p>
+        <p>"Probability 4" times "impact 3" gives a 12 with no unit. Storing real quantities makes exposure into money. Contingency comes from Monte Carlo simulation, since the sum of expected values is exceeded half the time.</p>
         <div class="chips"><span class="chip">Java 17</span><span class="chip">earned value</span><span class="chip">Monte Carlo</span></div>
       </article>
-
     </div>
   </div>
 </section>
 
-<section>
+<section id="research">
   <div class="wrap">
-    <h2 class="sec">Research</h2>
-    <p class="sub">Five co-authored papers on classification — implementations, harnesses and tests</p>
-
+    <p class="eyebrow reveal">Research code</p>
+    <h2 class="reveal">Classification papers, with implementations and tests</h2>
+    <p class="intro reveal">Co-authored work on text and medical images, each with a harness that can be run and checked.</p>
     <div class="grid two">
-
-      <article class="card">
-        <div class="meta">ICECIT 2021 · IEEE</div>
-        <h3>
-          <a href="https://github.com/shehan2020/amazon-reviews-sentiment">Amazon Reviews Sentiment</a>
-          <span class="badge">IEEE</span>
-        </h3>
+      <article class="card reveal">
+        <p class="meta">ICECIT 2021 · IEEE</p>
+        <h3><a href="https://github.com/shehan2020/amazon-reviews-sentiment">Amazon Reviews Sentiment</a></h3>
         <p class="point">A comparison harness, not a single model.</p>
-        <p>Seven supervised algorithms under identical preprocessing and splits, so
-          differences are attributable to the classifier. Handles negation scope
-          (<code>not good</code> → <code>good_NEG</code>, stopping at the clause) and
-          strips star-rating mentions that would otherwise leak the label.</p>
+        <p>Seven supervised algorithms under identical preprocessing and splits, so differences are attributable to the classifier. Handles negation scope and strips star-rating mentions that would otherwise leak the label. <a href="https://doi.org/10.1109/ICECIT54077.2021.9641243">IEEE paper</a>.</p>
         <div class="chips"><span class="chip">NLP</span><span class="chip">TF-IDF</span><span class="chip">scikit-learn</span></div>
       </article>
-
-      <article class="card">
-        <div class="meta">Discover Analytics · 2026</div>
+      <article class="card reveal d1">
+        <p class="meta">Discover Analytics · 2026</p>
         <h3><a href="https://github.com/shehan2020/seattnfusionnet">SeAttnFusionNet</a></h3>
         <p class="point">Pharyngitis screening from phone throat photographs.</p>
-        <p>Two encoders that fail differently — one keeps fine texture, one uses
-          dilated convolutions for the whole pharyngeal field. Squeeze-excitation
-          gates the fused channels, asking "how good is this channel <em>given</em>
-          what the other stream reports". Grad-CAM implemented directly.</p>
+        <p>Two encoders that fail differently: one keeps fine texture, one uses dilated convolutions for the whole pharyngeal field. Squeeze-excitation gates the fused channels. Grad-CAM implemented directly.</p>
         <div class="chips"><span class="chip">PyTorch</span><span class="chip">attention fusion</span><span class="chip">Grad-CAM</span></div>
       </article>
-
-      <article class="card">
-        <div class="meta">Eastasouth J. IS &amp; CS · 2024</div>
+      <article class="card reveal">
+        <p class="meta">Eastasouth J. IS &amp; CS · 2024</p>
         <h3><a href="https://github.com/shehan2020/hybrid-ai-brain-tumor">Hybrid AI Brain Tumor</a></h3>
         <p class="point">Deep encoder, classical decision stage.</p>
-        <p>A softmax on a few thousand MRI slices overfits. Fitting an SVM or random
-          forest on frozen features changes the failure mode, refits in seconds on
-          local data without a GPU, and lets four decision stages be compared from one
-          feature extraction.</p>
+        <p>A softmax on a few thousand MRI slices overfits. Fitting an SVM or random forest on frozen features changes the failure mode, refits in seconds without a GPU, and lets four decision stages be compared from one feature extraction.</p>
         <div class="chips"><span class="chip">MRI</span><span class="chip">hybrid model</span><span class="chip">SVM / RF / GB</span></div>
       </article>
-
-      <article class="card">
-        <div class="meta">Eastasouth J. IS &amp; CS · 1(02)</div>
+      <article class="card reveal d1">
+        <p class="meta">Eastasouth J. IS &amp; CS · 1(02)</p>
         <h3><a href="https://github.com/shehan2020/skin-lesion-7class">Skin Lesion 7-Class</a></h3>
         <p class="point">The problem is the class distribution, not the architecture.</p>
-        <p>At 58:1 imbalance, accuracy is unusable. Balanced sampling, focal loss, and
-          class weights by effective number of samples rather than inverse frequency —
-          which on this split hands the rarest class a weight large enough to
-          destabilise training.</p>
+        <p>At 58:1 imbalance, accuracy is unusable. Balanced sampling, focal loss, and class weights by effective number of samples rather than inverse frequency, which on this split would destabilise training.</p>
         <div class="chips"><span class="chip">focal loss</span><span class="chip">class imbalance</span><span class="chip">CBAM</span></div>
       </article>
-
     </div>
   </div>
 </section>
 
-<section>
+<section id="tools">
   <div class="wrap">
-    <h2 class="sec">Tools</h2>
-    <p class="sub"></p>
-    <div class="skills">
-      <div class="skillgroup"><h4>Analysis</h4><p>Python · pandas · NumPy · SQL · R · Excel</p></div>
-      <div class="skillgroup"><h4>Machine learning</h4><p>scikit-learn · PyTorch · SciPy</p></div>
-      <div class="skillgroup"><h4>Visualisation</h4><p>Tableau · matplotlib · seaborn</p></div>
-      <div class="skillgroup"><h4>Databases</h4><p>MySQL · PostgreSQL · SQLite · MS SQL Server</p></div>
-      <div class="skillgroup"><h4>Languages</h4><p>Java · Python · SQL · R · C++</p></div>
-      <div class="skillgroup"><h4>Practice</h4><p>Business analysis · Agile/Scrum · risk management · planning</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="certifications">
-  <div class="wrap">
-    <h2 class="sec">Certifications</h2>
-    <p class="sub"></p>
-    <div class="certs">
-      <article class="card">
-        <div class="meta">Microsoft via Coursera · 2026</div>
-        <h3>Machine Learning and AI Applications in Healthcare</h3>
-        <div class="actions"><a href="https://www.coursera.org/learn/machine-learning-and-ai-applications-in-healthcare">View course</a></div>
-      </article>
-      <article class="card">
-        <div class="meta">Stanford University via Coursera · 2026</div>
-        <h3>Evaluations of AI Applications in Healthcare</h3>
-        <div class="actions"><a href="https://www.coursera.org/learn/evaluations-ai-applications-healthcare">View course</a></div>
-      </article>
+    <p class="eyebrow reveal">Toolkit</p>
+    <h2 class="reveal">Tools</h2>
+    <div class="tools">
+      <div class="card reveal"><h4>Analysis</h4><div class="chips"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">NumPy</span><span class="chip">SQL</span><span class="chip">R</span><span class="chip">Excel</span></div></div>
+      <div class="card reveal d1"><h4>Machine learning</h4><div class="chips"><span class="chip">scikit-learn</span><span class="chip">PyTorch</span><span class="chip">SciPy</span></div></div>
+      <div class="card reveal d2"><h4>Visualisation</h4><div class="chips"><span class="chip">Tableau</span><span class="chip">matplotlib</span><span class="chip">seaborn</span></div></div>
+      <div class="card reveal"><h4>Databases</h4><div class="chips"><span class="chip">MySQL</span><span class="chip">PostgreSQL</span><span class="chip">SQLite</span><span class="chip">MS SQL Server</span></div></div>
+      <div class="card reveal d1"><h4>Languages</h4><div class="chips"><span class="chip">Java</span><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">R</span><span class="chip">C++</span></div></div>
+      <div class="card reveal d2"><h4>Practice</h4><div class="chips"><span class="chip">Business analysis</span><span class="chip">Agile / Scrum</span><span class="chip">Risk management</span><span class="chip">Planning</span></div></div>
     </div>
   </div>
 </section>
 
 <section id="experience">
-  <div class="wrap">
-    <h2 class="sec">Background</h2>
-    <p class="sub"></p>
-
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow reveal">Background</p>
+      <h2 class="reveal">Experience and education</h2>
+      <div id="certifications" class="certs">
+        <p class="meta reveal" style="margin-top:1.4rem">Certifications</p>
+        <article class="card reveal">
+          <p class="meta">Microsoft via Coursera · 2026</p>
+          <h3>Machine Learning and AI Applications in Healthcare</h3>
+          <div class="actions"><a href="https://www.coursera.org/learn/machine-learning-and-ai-applications-in-healthcare">View course</a></div>
+        </article>
+        <article class="card reveal d1">
+          <p class="meta">Stanford University via Coursera · 2026</p>
+          <h3>Evaluations of AI Applications in Healthcare</h3>
+          <div class="actions"><a href="https://www.coursera.org/learn/evaluations-ai-applications-healthcare">View course</a></div>
+        </article>
+      </div>
+    </div>
     <div class="timeline">
-      <div class="entry">
+      <div class="entry reveal">
         <div class="when">Mar 2026 – Present</div>
-        <div class="what">
-          <b>Data Analyst</b>
-          <div class="org">Food Bazar Cash &amp; Carry LLC, Michigan, USA</div>
-          <ul>
-            <li>Prepare daily sales reports and analyze point-of-sale data to identify product trends, track sales performance, and uncover growth opportunities</li>
-            <li>Track fast- and slow-moving products to support inventory planning and day-to-day operations</li>
-            <li>Build Excel dashboards that help the team review sales and inventory together</li>
-            <li>Analyze market and sales trends to identify opportunities to improve business performance</li>
-          </ul>
-        </div>
+        <b>Data Analyst</b>
+        <div class="org">Food Bazar Cash &amp; Carry LLC, Michigan, USA</div>
+        <ul>
+          <li>Prepare daily sales reports and analyze point-of-sale data to identify product trends, track sales performance, and uncover growth opportunities</li>
+          <li>Track fast- and slow-moving products to support inventory planning and day-to-day operations</li>
+          <li>Build Excel dashboards that help the team review sales and inventory together</li>
+          <li>Analyze market and sales trends to identify opportunities to improve business performance</li>
+        </ul>
       </div>
-
-      <div class="entry">
+      <div class="entry reveal">
         <div class="when">2025</div>
-        <div class="what">
-          <b>MS, Information Systems</b>
-          <div class="org">Central Michigan University, Michigan</div>
-          <p>Business Data Analytics and Project Management concentrations. GPA 3.52.</p>
-        </div>
+        <b>MS, Information Systems</b>
+        <div class="org">Central Michigan University, Michigan</div>
+        <p>Business Data Analytics and Project Management concentrations. GPA 3.52.</p>
       </div>
-
-      <div class="entry">
+      <div class="entry reveal">
         <div class="when">2022 – 2023</div>
-        <div class="what">
-          <b>Junior Data Analyst</b>
-          <div class="org">Warden Tech Ltd, Dhaka</div>
-          <ul>
-            <li>Tableau dashboards replacing manual reporting, cutting reporting time by 30%</li>
-            <li>Collected, cleaned and reconciled datasets from internal databases, surveys and external sources using SQL, Python and Excel</li>
-            <li>Documented and standardised data sources and analytical methods across 5+ teams, shortening analyst onboarding</li>
-          </ul>
-        </div>
+        <b>Junior Data Analyst</b>
+        <div class="org">Warden Tech Ltd, Dhaka</div>
+        <ul>
+          <li>Tableau dashboards replacing manual reporting, cutting reporting time by 30%</li>
+          <li>Collected, cleaned and reconciled datasets from internal databases, surveys and external sources using SQL, Python and Excel</li>
+          <li>Documented and standardised data sources and analytical methods across 5+ teams, shortening analyst onboarding</li>
+        </ul>
       </div>
-
-      <div class="entry">
+      <div class="entry reveal">
         <div class="when">2021 – 2022</div>
-        <div class="what">
-          <b>Internship Trainee</b>
-          <div class="org">Data Path Ltd, Dhaka</div>
-          <p>Data cleaning and validation, exploratory analysis for business
-            intelligence reporting, and workflow documentation.</p>
-        </div>
+        <b>Internship Trainee</b>
+        <div class="org">Data Path Ltd, Dhaka</div>
+        <p>Data cleaning and validation, exploratory analysis for business intelligence reporting, and workflow documentation.</p>
       </div>
-
-      <div class="entry">
+      <div class="entry reveal">
         <div class="when">2021</div>
-        <div class="what">
-          <b>BSc, Computer Science &amp; Engineering</b>
-          <div class="org">BRAC University, Dhaka</div>
-          <p>GPA 3.44. Thesis work published at ICECIT 2021 (IEEE).</p>
-        </div>
+        <b>BSc, Computer Science &amp; Engineering</b>
+        <div class="org">BRAC University, Dhaka</div>
+        <p>GPA 3.44. Thesis work published at ICECIT 2021 (IEEE).</p>
       </div>
     </div>
   </div>
 </section>
 
-<footer id="contact">
+<section id="contact">
   <div class="wrap">
-    <p>Open to data analyst and analytics engineering roles.<br>
-      <a href="mailto:sazzad.shehan93@gmail.com">sazzad.shehan93@gmail.com</a> ·
-      <a href="https://github.com/shehan2020">github.com/shehan2020</a></p>
+    <div class="contact reveal">
+      <p class="eyebrow" style="justify-content:center">Contact</p>
+      <h2>Open to data analyst and analytics engineering roles</h2>
+      <p>Reporting people can trust, data quality that fails loudly, and machine learning evaluated honestly.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:sazzad.shehan93@gmail.com">sazzad.shehan93@gmail.com</a>
+        <a class="btn" href="https://github.com/shehan2020">github.com/shehan2020</a>
+        <a class="btn" href="https://www.linkedin.com/in/md-sazzad-hossain-shehan">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Md Sazzad Hossain Shehan</span>
+    <span>3D walkthroughs use synthetic imagery and scripted outputs.</span>
   </div>
 </footer>
 
-
+<script src="./assets/hc3d.js"></script>
 <script>
 (function(){
-  var walk=document.getElementById('walk'), section=document.getElementById('explore');
-  var current='tb', frame=null;
-  function url(c){return './experiences/Healthcare_AI_3D.html?case='+c;}
-  function mark(c){
-    document.querySelectorAll('.casebar button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.explore===c));});
-    document.getElementById('walkFull').href=url(c);
-  }
-  function load(c){
-    current=c; mark(c);
-    if(!frame){
-      frame=document.createElement('iframe');
-      frame.title='Interactive healthcare AI walkthrough';
-      var idle=document.getElementById('walkIdle'); if(idle)idle.remove();
-      frame.addEventListener('load',function(){
-        try{
-          var d=frame.contentDocument, fit=function(){frame.style.height=Math.ceil(d.body.getBoundingClientRect().height)+'px';};
-          fit(); new frame.contentWindow.ResizeObserver(fit).observe(d.body);
-        }catch(e){}
-      });
-      walk.appendChild(frame);
-    }
-    var target=url(c);
-    if(frame.getAttribute('src')!==target)frame.setAttribute('src',target);
-  }
+  // Three live players, one per case. Each autoplays, loops, and keeps moving while on screen.
+  var players={};
+  document.querySelectorAll('[data-live]').forEach(function(el){
+    try{ players[el.dataset.live]=createPlayer(el,{caseKey:el.dataset.live,compact:true,fps:30}); }
+    catch(e){ el.querySelector('.live-frame').setAttribute('data-error','1'); }
+  });
+  window.hcPlayers=players;
+
+  // "Explore model" jumps to the matching live panel and highlights it.
   document.querySelectorAll('[data-explore]').forEach(function(b){
     b.addEventListener('click',function(){
-      load(b.dataset.explore);
-      if(!b.closest('.casebar')){
-        var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-        section.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
-      }
+      var panel=document.getElementById('live-'+b.dataset.explore);
+      if(!panel)return;
+      panel.scrollIntoView({behavior:'smooth',block:'center'});
+      var p=players[b.dataset.explore]; if(p)p.act({kind:'replay'});
+      panel.classList.add('flash'); setTimeout(function(){panel.classList.remove('flash');},2200);
+      var c=panel.querySelector('canvas'); if(c)c.focus({preventScroll:true});
     });
   });
+
+  // Scroll reveal. Motion is always on by design.
+  var items=document.querySelectorAll('.reveal');
   if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(e){ if(e[0].isIntersecting){load(current);io.disconnect();} },{rootMargin:'400px 0px'});
-    io.observe(section);
-  } else { load(current); }
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    items.forEach(function(el){io.observe(el);});
+  } else { items.forEach(function(el){el.classList.add('in');}); }
 })();
+</script>
+<script type="module">
+import { startHero } from './assets/hero.js';
+startHero(document.getElementById('hero3d'), document.getElementById('heroLabel'));
 </script>
 </body>
 </html>
